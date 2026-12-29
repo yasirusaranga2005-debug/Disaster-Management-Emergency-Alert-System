@@ -247,3 +247,10 @@
     .dm-work .dm-nav .dm-short { display: inline; font-size: 13px; }
     .dm-work .dm-dropdown { z-index: 2; max-height: 65vh; overflow-y: auto; }
 }
+@media (max-width: 455px) {
+    .dm-work .dm-nav:has(a:nth-child(7)) .dm-short {
+        font-size: clamp(10px, 3vw, 13px);
+        line-height: 1.15;
+        text-align: center;
+    }
+}

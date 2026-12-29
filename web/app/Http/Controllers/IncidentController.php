@@ -144,6 +144,7 @@ class IncidentController extends Controller
                 $event->sequence_no = 1;
                 $event->status = 'Reported';
                 $event->recorded_at = $time;
+                \App\Services\LiveUpdates::after('reported', (int)$user->id);
                 if (!$incident->statusEvents()->save($event)) {
                     throw new \RuntimeException('The first status could not be recorded.');
                 }

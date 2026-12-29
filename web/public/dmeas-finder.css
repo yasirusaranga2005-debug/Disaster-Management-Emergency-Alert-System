@@ -1,0 +1,152 @@
+.rf { font-size:15px; overflow-wrap:anywhere; }
+.rf [hidden] { display:none!important; }
+.rf h2,.rf h3 { font-size:18px;line-height:1.3;margin:0; }
+.rf h3 { font-size:17px; }
+.rf p { margin:5px 0 10px; }
+.rf small { display:block;color:#4e6476;font-size:13px;margin-top:5px; }
+.rf-head,.rf-row,.rf-actions { display:flex;align-items:center;justify-content:space-between;gap:9px 14px;flex-wrap:wrap; }
+.rf-head p { margin-bottom:0; }
+.rf #rf-sync { color:#1f634b; }
+.rf .rf-warn,.rf .rf-success,.rf [role=alert] { background:#fff3da;border-left:4px solid #b57a20;color:#694104;padding:11px 15px;margin:16px 0; }
+.rf .rf-success { background:#e6f6ee;border-color:#22876b;color:#135a45; }
+.rf [role=alert] { background:#fcebe8;border-color:#ac3939;color:#772424; }
+.rf button,.rf .rf-link { background:#1b567f;color:white;font-weight:600;cursor:pointer;border:1px solid #1b567f;border-radius:5px;padding:9px 14px;width:auto;margin:0;text-decoration:none;min-height:43px;font-size:15px; }
+.rf button:hover,.rf .rf-link:hover { background:#123f62; }
+.rf .rf-alt { background:white;color:#194d72;border-color:#9cb1c1; }
+.rf .rf-alt:hover,.rf .rf-alt[aria-pressed=true] { background:#e3f0fb; }
+.rf button:disabled { opacity:.6;cursor:default; }
+.rf .rf-box { border:1px solid #d3dfe7;box-shadow:0 2px 5px #20446506;background:#fff;overflow:hidden;border-radius:8px;min-width:0; }
+.rf-pad { padding:17px 20px; }
+.rf-grid { display:grid;grid-template-columns:minmax(305px,1fr) minmax(0,1.9fr);gap:16px;align-items:start;margin-top:16px; }
+.rf .rf-tools { display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end; }
+.rf label { margin:13px 0 5px;font-size:14px;min-width:0; }
+.rf :is(.rf-actions,.rf-tools) label { margin:0; }
+.rf :is(input:not([type=checkbox]),select,textarea) { min-width:0;display:block;width:100%;min-height:43px;color:#213b53;background:white;border:1px solid #9cb1c1;border-radius:5px;padding:8px 10px;font:400 15px/1.45 "Segoe UI",Arial,sans-serif;margin-top:5px; }
+.rf textarea { resize:vertical; }
+.rf summary { font-weight:600;color:#1e527b;cursor:pointer; }
+.rf .rf-place { padding:12px 18px;margin-top:15px; }
+.rf .rf-actions { align-items:flex-end;justify-content:flex-start;gap:10px; }
+.rf .rf-actions label { flex:1 1 135px; }
+.rf #rf-point:not(:empty) { margin-top:10px;color:#345870; }
+.rf .rf-row.rf-pad { min-height:60px;padding:10px 16px;border-bottom:1px solid #dce5eb; }
+.rf .rf-row small { margin:0; }
+.rf .rf-row button { min-height:34px;padding:5px 11px; }
+.rf #rf-count,.rf .rf-type { display:inline-block;border-radius:5px;color:#235475;background:#e7f1f9;padding:3px 8px;font-size:13px;font-weight:bold;vertical-align:middle; }
+.rf .rf-type[data-kind="Shelter"] { background:#ddf3eb;color:#11604c; }
+.rf .rf-type[data-kind="Supplies"] { background:#fff0d3;color:#7b4c0a; }
+.rf .rf-type[data-kind="Response unit"] { background:#eee8fa;color:#534289; }
+.rf .rf-entry,.rf #rf-list button { display:block;border:none;width:100%;border-top:1px solid #dee6ec;border-radius:0;color:#1a354a;text-decoration:none;background:white;padding:15px 16px;text-align:left;font-weight:400; }
+.rf #rf-list button:first-child { border:0; }
+.rf #rf-list button:focus-visible { outline-offset:-4px; }
+.rf .rf-entry:hover,.rf #rf-list button:hover { background:#f1f7fa; }
+.rf #rf-list button[aria-pressed=true],.rf .rf-entry[aria-current] { background:#e8f3fb;box-shadow:inset 4px 0 #20678e; }
+.rf #rf-list { max-height:560px;overflow:auto; }
+.rf #rf-list b { display:block;margin:7px 0 3px;font-size:16px; }
+.rf .rf-distance { font-weight:600;font-size:14px;color:#175376; }
+.rf #rf-intro { display:grid;justify-items:center;align-content:center;text-align:center;background:linear-gradient(120deg,#e6f2f9,#eff8f6);padding:24px;gap:12px;min-height:245px; }
+.rf #rf-intro p { font-size:14px;max-width:360px; }
+.rf #rf-map { height:clamp(310px,43vh,485px);background:#e8eff1;z-index:0;isolation:isolate;font:13px/1.5 Arial,sans-serif; }
+.rf #rf-map .rf-pin { display:grid;place-items:center;border-radius:50%;background:#1c716b;color:white;font-weight:700;border:2px solid #fff;box-shadow:0 1px 5px #29495c77; }
+.rf #rf-map .rf-chosen { background:#144e7b;outline:3px solid #ffc761; }
+.rf-legend { color:#36536c;font-size:13px;background:#f5f9fb;padding:9px 15px;border-block:1px solid #dce5eb; }
+.rf #rf-detail h2 { font-size:20px; }
+.rf .rf-route,.rf .rf-demo { background:#f1f7f9;padding:15px;border-radius:6px;margin:16px 0; }
+.rf .rf-demo { margin:0; }
+.rf .rf-route button { margin-top:8px; }
+.rf .rf-route p { margin:6px 0; }
+.rf details { margin-top:17px; }
+.rf .rf-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px; }
+.rf .rf-tick { display:flex;align-items:start;gap:8px; }
+.rf .rf-tick input { width:17px;height:17px;flex:none; }
+.rf #rf-edit,.rf #rf-stage { scroll-margin-block:85px; }
+@media(max-width:1120px) {
+    .rf .rf-tools { grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; }
+    .rf .rf-tools label:first-child { grid-column:1/-1; }
+}
+@media(max-width:950px) {
+    .rf-grid { grid-template-columns:minmax(0,1fr); }
+    .rf #rf-list { max-height:235px; }
+}
+@media(max-width:550px) {
+    .rf .rf-tools,.rf .rf-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+    .rf .rf-tools button { grid-column:1/-1; }
+    .rf button { font-size:14px;padding:8px; }
+    .rf :is(input:not([type=checkbox]),select,textarea) { font-size:16px; }
+    .rf .rf-pair { grid-template-columns:minmax(0,1fr);gap:0; }
+    .rf #rf-map { height:280px; }
+    .rf-pad { padding:14px; }
+    .rf .rf-row.rf-pad { padding:9px 13px; }
+    .rf .rf-route { padding:12px; }
+}
+
+/* Step 46 · One selected incident for distance, all open areas for checks. */
+.rf #rf-area {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin:0 0 16px;
+    border-left:4px solid #266587;
+}
+.rf .rf-context,.rf .rf-screen { padding:16px 19px;min-width:0 }
+.rf .rf-context { background:#f6fafd;border-right:1px solid #dfe9ef }
+.rf .rf-context-top,#rf-area-info,#rf-nearby {display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px}
+.rf .rf-context-top { justify-content:space-between }
+.rf .rf-context-top label { margin:0;font-weight:650;font-size:15px }
+.rf #rf-zone { margin:9px 0 8px;font-weight:600;min-width:0;text-overflow:ellipsis }
+.rf #rf-zone-count { color:#285876;font-size:13px }
+.rf #rf-area-info { font-size:13px;line-height:1.5;color:#435e71 }
+.rf #rf-area-info strong { color:#8a4d02 }
+.rf #rf-area-info a { font:12px/1.5 Consolas,monospace }
+.rf #rf-breakdown { font-size:16px;color:#203c54 }
+.rf #rf-nearby { gap:8px;margin:12px 0 8px }
+.rf #rf-nearby button {font-size:14px;min-height:40px;padding:7px 13px}
+@media(min-width:500px) {
+    .rf #rf-nearby button:before { content:'';display:inline-block;width:15px;height:15px;
+        background:currentColor;vertical-align:-2px;margin-right:8px }
+    .rf #rf-shelter:before { clip-path:polygon(0 42%,50% 0,100% 42%,92% 51%,88% 48%,88% 100%,60% 100%,60% 65%,40% 65%,40% 100%,12% 100%,12% 48%,8% 51%) }
+    .rf #rf-hospital:before { clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%) }
+}
+.rf label.rf-only { display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;font-weight:600 }
+.rf .rf-only input { width:18px;height:18px;accent-color:#19577c;margin:0 }
+.rf #rf-caution { padding:9px 19px;color:#485f71;font-size:13px;grid-column:1/-1;border-top:1px solid #e0e9ef }
+.rf #rf-map .rf-danger { background:#a93126 }
+.rf .rf-risk,.rf .rf-outside { font-size:13px;font-weight:600;line-height:1.5 }
+.rf .rf-risk { color:#9f2d20 }
+.rf .rf-risk:before { content:'!';display:inline-block;font-weight:700;color:#fff;background:#ad3926;border-radius:50%;font-size:12px;text-align:center;width:16px;line-height:16px;margin-right:6px }
+.rf .rf-outside { color:#365870 }
+.rf .rf-alert { padding:12px 14px;border-radius:6px;margin-top:12px;color:#8e291a;background:#fff0ee;border-left:4px solid #ae3827 }
+.rf .rf-alert a { display:block;margin-top:4px;font-size:14px;overflow-wrap:anywhere }
+.rf #rf-zone-key { border-top:0 }
+@media(max-width:950px) {
+    .rf #rf-area { grid-template-columns:1fr }
+    .rf .rf-context { border-right:0;border-bottom:1px solid #dfe9ef }
+    .rf .rf-screen,.rf .rf-context { padding:13px 15px }
+    .rf #rf-caution { padding:9px 15px }
+    .rf #rf-nearby button {flex:1 1 126px;padding:7px;min-height:44px}
+}
+@media(max-width:420px) {
+    .rf #rf-nearby button { font-size:13px }
+}
+
+/* One-off suggestions stay visually separate from approved exercise lines. */
+.rf #rf-planner { margin:15px 0 0;background:#f4f8ff;border:1px solid #c6d9eb;border-radius:8px;padding:16px; }
+.rf #rf-plan-title { display:flex;align-items:center;gap:8px; }
+.rf .rf-exercise { color:#77450c;background:#ffedca;border-radius:4px;padding:3px 9px;font-size:13px;font-weight:650; }
+.rf #rf-plan-copy { margin:8px 0 12px;color:#304c65;font-size:14px; }
+.rf .rf-plan-form,.rf .rf-plan-ops { display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end; }
+.rf .rf-plan-form label,.rf #rf-from { display:block;margin:0;flex:1 1 138px; }
+.rf #rf-from { align-self:center;color:#213b53;font-size:14px; }
+.rf #rf-consent-wrap { font-weight:400;cursor:pointer;line-height:1.5; }
+.rf #rf-consent { accent-color:#1d588e;margin:2px 0 0; }
+.rf #rf-plan-limit { margin-top:12px;line-height:1.55; }
+.rf #rf-plan-state:not(:empty) { margin:12px 0 0;padding:9px 12px;background:#fff3d9;color:#6f4102;border-radius:5px;font-size:14px; }
+.rf #rf-result { background:white;padding:14px;border:1px solid #ccddec;border-radius:6px;margin-top:13px; }
+.rf #rf-length { font-size:19px;color:#164e83; }
+.rf #rf-endpoints { margin-top:2px; }
+.rf #rf-run,.rf #rf-view { background:#16589a;border-color:#16589a; }
+.rf #rf-run:hover,.rf #rf-view:hover { background:#104371; }
+.rf #rf-legend[data-preview] { background:#e1edff;color:#134573;font-weight:600; }
+.rf #rf-planner button { min-height:44px; }
+@media(max-width:600px) {
+    .rf #rf-planner,.rf #rf-result { padding:12px; }
+    .rf .rf-plan-form label,.rf #rf-run,.rf #rf-from { flex:1 1 100%; }
+    .rf .rf-plan-ops { width:100%; }
+    .rf .rf-plan-ops button { flex:1 1 115px; }
+}

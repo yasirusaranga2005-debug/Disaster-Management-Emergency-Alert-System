@@ -1,0 +1,10 @@
+Queue Readiness (Tests\Feature\QueueReadiness)
+ [x] Preflight does not modify existing rows
+ [x] Encrypted database job is consumed once and sends only a receipt
+ [x] Rolled back transaction leaves nothing for worker
+ [x] Commit publishes work only after transaction finishes
+ [x] Expired probe does not broadcast
+ [x] Offline transport error is sanitised
+ [x] Wrong queue or transport cannot report success
+ [x] Invalid channel is rejected before enqueue
+

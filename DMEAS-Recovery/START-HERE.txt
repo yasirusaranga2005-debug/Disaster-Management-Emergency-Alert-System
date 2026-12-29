@@ -1,0 +1,77 @@
+DMEAS   |   STEP 50B   |   LOCAL MYSQL BACKUP AND RESTORE DRILL
+
+01   භාවිතය
+
+Windows PC එකේ coursework demo database එකට විතරක් භාවිත කරන්න.
+Local MySQL 8.4   •   127.0.0.1   •   3306   •   dmeas_db   •   PHP 8.3+
+Docker, OSRM, Step 49, composer update හෝ අලුත් migration එකක් අවශ්‍ය නැහැ.
+Project එකේ web folder එකට පිටතින් DMEAS-Recovery folder එක තියාගන්න.
+DMEAS-Recovery folder එක ඇතුළේ run.php සහ Recovery.php දෙකම තියාගන්න.
+Application source එකට copy කරන්න හෝ public folder එකට දාන්න එපා.
+
+02   VS Code PowerShell   •   web folder එක
+
+    php ..\DMEAS-Recovery\run.php --check
+
+මේ command එකෙන් local tools සහ output folder එක සඳහා අවශ්‍යතා බලනවා.
+Server එකට සම්බන්ධ වෙන්නේ නැහැ. Preflight OK ලැබුණා නම් ඊළඟ පියවරට යන්න.
+MySQL tools හමු නොවුණොත් mysql.exe සහ mysqldump.exe දෙකම තියෙන MySQL 8.4 bin
+folder එකේ ඇත්ත path එක භාවිත කරන්න. උදාහරණයක් පහතින් තියෙනවා.
+
+    $env:DMEAS_MYSQL_BIN = 'C:\Program Files\MySQL\MySQL Server 8.4\bin'
+    php ..\DMEAS-Recovery\run.php --check
+
+03   Source එකට අලුත් records එකතු නොවෙන වෙලාවක් තෝරන්න
+
+Laravel server, schedule:work සහ වෙනත් database writers run වෙනවා නම් නවත්වන්න.
+WorkBench එකෙන් data හෝ schema වෙනස් කරන්න එපා. MySQL84 service එක run වෙන්න ඕනේ.
+Tools වලින් හදන backup එකේ පුද්ගලික දත්ත සහ tokens තියෙන්න පුළුවන්.
+මේ පරීක්ෂාව local demo database එකේ පමණක් කරන්න.
+
+    php ..\DMEAS-Recovery\run.php --run
+
+Local MySQL root password එක native MySQL prompt වලට විතරක් දෙන්න.
+Prompt තුනක් ලැබෙනවා. Password එක command එකට, code එකට හෝ chat එකට දාන්න එපා.
+Laravel app එකට root grants දෙන්න අවශ්‍ය නැහැ. .env settings වෙනස් කරන්න එපා.
+
+1. Source එකේ schema, InnoDB tables, primary keys සහ අදාළ DMEAS tables බලනවා.
+2. mysqldump එකෙන් තනි database එකේ logical backup එකක් හදනවා.
+3. අලුතින් හදන random dmeas_drill_... schema එකට එම backup එක restore කරනවා.
+   Table definitions, row counts, primary keys සහ binary ලෙස column values සසඳනවා.
+   එකම batch එක අවසන් වෙද්දී ඒකට හදපු තාවකාලික schema එක පමණක් ඉවත් කරනවා.
+   dmeas_db මත restore, migration, DROP හෝ UPDATE කරන්නේ නැහැ.
+
+04   Evidence
+
+    explorer.exe "$env:LOCALAPPDATA\DMEAS-Recovery"
+
+Run එකකට UTC වෙලාව සහ random suffix එක සහිත වෙනම folder එකක් හැදෙනවා.
+Result: PASS සහ Scratch removed: YES දෙකම ලැබුණාද බලන්න.
+
+    summary.txt      Result, elapsed time, table and row totals
+    tables.csv       One line per table including comparison results
+    backup.sql       Sensitive unencrypted database dump. Keep private.
+    backup.sha256    Checksum of the new backup. Keep with the SQL file.
+
+Report එකට අවශ්‍ය නම් summary.txt සහ tables.csv පමණක් පරීක්ෂා කර භාවිත කරන්න.
+Project repository, chat, public drive හෝ screenshots වලට SQL files දාන්න එපා.
+Run එක අසාර්ථක වුණොත් incomplete files තියෙන්න පුළුවන්. unfinished.sql එක restore කරන්න එපා.
+Script එක නතර වුණොත් එම run එකේ නම සහිත dmeas_drill_... schema එක ඉතිරි වෙන්න පුළුවන්.
+එවැනි අවස්ථාවක පෙන්වූ exact schema එක පමණක් Workbench එකෙන් පරීක්ෂා කරන්න.
+වෙනත් database එකක් මකන්න එපා. Failure log එකක පුද්ගලික data තිබිය හැකි නිසා share කරන්න කලින් වහන්න.
+දෝෂය නිවැරදි කළ පසු නැවත run කළහොත් අලුත් folder එකක් සහ අලුත් test schema නමක් භාවිත කරනවා.
+Test එක අවසන් වුණ පසු කලින් නවත්වපු server සහ scheduler එක නැවත පටන් ගන්න.
+
+05   Evidence scope
+
+This is a same-server logical restore exercise. It requires the local demo schema to have
+InnoDB base tables with primary keys. It stops on views, triggers, stored routines, events
+or cross-schema foreign keys. A schema change or new write during the run can cause a mismatch.
+Elapsed times include password entry. They are not recovery-time targets.
+The drill excludes MySQL accounts and grants, Laravel keys, uploaded media files, private
+storage, the operating system and the OSRM dataset. It does not establish failover, recovery
+after disk loss, or a policy for retaining real backups. Do not point the app at the test schema.
+
+MySQL 8.4 documentation
+https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html
+https://dev.mysql.com/doc/refman/8.4/en/reloading-sql-format-dumps.html

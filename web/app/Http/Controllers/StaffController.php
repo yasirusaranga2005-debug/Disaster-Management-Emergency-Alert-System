@@ -57,6 +57,7 @@ class StaffController extends Controller
             ]);
         }
 
+        \App\Services\LiveUpdates::after('staff');
         return $this->invite($staff);
     }
 
@@ -120,6 +121,7 @@ class StaffController extends Controller
             }
 
             $staff->save();
+            \App\Services\LiveUpdates::after('staff');
 
             return $staff;
         });

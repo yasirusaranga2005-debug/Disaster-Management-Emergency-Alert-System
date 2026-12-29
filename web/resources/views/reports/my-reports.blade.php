@@ -329,6 +329,7 @@
             resume();
         }
     });
+    window.addEventListener('dmeas:reports', () => refresh());
     window.addEventListener('online', resume);
     window.addEventListener('pageshow', e => { if (e.persisted) resume(); });
     schedule();

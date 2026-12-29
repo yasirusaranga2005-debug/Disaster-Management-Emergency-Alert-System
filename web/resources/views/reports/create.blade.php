@@ -41,8 +41,20 @@
     .saved strong { display: block; font: 600 clamp(12px, 3.8vw, 18px)/1.55 Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
     #copy-ref { color: #214d76; background: transparent; text-decoration: underline; width: auto; margin-top: 4px; font-size: 15px; padding: 8px 0; }
     #copy-result { display: inline-block; margin-left: 10px; color: #23453a; font-size: 14px; }
-    .primary-link { padding: 11px 20px; background: #214d76; color: white; text-decoration: none; font-weight: 600; border-radius: 4px; text-align: center; }
-    .primary-link:hover { background: #173957; }
+    #receipt a.primary-link {
+    padding: 11px 20px;
+    background: #214d76;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+    text-align: center;
+    transition: background 0.2s ease;
+    }
+    #receipt a.primary-link:hover {
+    background: #173957;
+    color: #ffffff !important;
+    }
     #receipt { max-width: 560px; margin: auto; }
     #failure, #evidence-error { overflow-wrap: anywhere; }
     .evidence { margin: 22px 0; padding: 18px 0 0; border-top: 1px solid #d8dcdf; }

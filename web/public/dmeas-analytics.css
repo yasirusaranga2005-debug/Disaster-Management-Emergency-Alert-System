@@ -1,0 +1,141 @@
+/* Preserve room for the new navigation link on every signed-in staff page. */
+@media screen and (max-width:680px) and (min-height:481px) {
+    .dm-work .dm-nav:has(#an-link) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:0}
+    .dm-work .dm-nav:has(#an-link):has(a:nth-of-type(9)){grid-template-columns:repeat(5,minmax(0,1fr))}
+    .dm-work .dm-nav:has(#an-link) a{min-height:51px;gap:2px;padding:4px 1px}
+    .dm-work .dm-nav:has(#an-link) .dm-short{font-size:clamp(10px,3vw,12px)}
+    .dm-work main:has(.dm-nav #an-link)>#dm-content{margin-bottom:calc(144px + env(safe-area-inset-bottom))}
+}
+#an {font-size:15px;line-height:1.42;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;--outline:#d5dfe7;--teal:#16776f}
+#an [hidden]{display:none!important}
+#an h2{font-size:18px;margin:0;line-height:1.3}
+#an p{margin:5px 0 0;font-size:15px}
+#an small,.an-scope,.an-legend {color:#4d6475;font-size:13px}
+#an small {display:block}
+.an-row,.an-tools,.an-actions,.an-legend {display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+.an-row {justify-content:space-between}
+#an .an-tools a,#an button {display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:41px;padding:9px 14px;font-size:14px;font-weight:600;width:auto;border-radius:6px;text-decoration:none}
+#an .an-tools a {background:#fff;color:#184e78;border:1px solid #aebfcb}
+#an .an-tools a:hover{background:#e7f1fa}
+#an .an-tools a[aria-disabled=true],#an button:disabled {opacity:.55;cursor:default}
+#an .an-top{margin-bottom:19px}
+.an-box{background:white;border-radius:10px;border:1px solid var(--outline);padding:19px;min-width:0;box-shadow:0 2px 5px #19395104}
+#an-filters {display:grid;grid-template-columns:repeat(2,minmax(145px,1fr)) 1fr 1.1fr .85fr auto;align-items:end;gap:12px;padding:16px 18px}
+#an-filters>div{min-width:0}
+#an-filters label{display:block;font-size:13px;color:#354e62;margin:0 0 5px}
+#an-filters :is(select,input){width:100%;min-width:0;height:41px;padding:6px 9px;font-size:14px}
+.an-actions a {padding:10px 2px;font-size:14px}
+#an-error{border-left:4px solid #b46c11;padding:10px 13px;background:#fff4db;margin-top:14px;color:#69441d}
+.an-scope {margin:13px 1px}
+#an-live {color:#126452}
+#an-live::before{display:inline-block;content:"";width:7px;height:7px;background:#1b8770;border-radius:50%;margin:0 7px 1px 0}
+#an-live.paused{color:#734311}
+#an-live.paused::before{background:#bb741a}
+#an-results,.an-cards,.an-pair,.an-levels {display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.an-cards,.an-levels {grid-template-columns:repeat(4,minmax(0,1fr))}
+.an-kpi {--accent:#184f77;--tint:#e7f0fa;font-weight:600;padding:16px 18px}
+.an-kpi.teal{--accent:#126d61;--tint:#def3ed}
+.an-kpi.amber{--accent:#935412;--tint:#fff0d6}
+.an-kpi.rose{--accent:#984037;--tint:#fcece8}
+.an-kpi svg{color:var(--accent);background:var(--tint);border-radius:7px;padding:5px}
+.an-kpi strong{display:block;font-size:32px;letter-spacing:-.7px;color:var(--accent);line-height:1.2;margin:5px 0}
+.an-kpi small{font-weight:400}
+.an-pair {grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.an-legend {margin:12px 0}
+.an-legend span::before{display:inline-block;content:"";width:10px;height:10px;border-radius:2px;background:#c9dce9;margin-right:6px}
+.an-legend span:first-child::before{background:#16776f}
+.an-plot{display:flex;overflow-x:auto;gap:2px;background:repeating-linear-gradient(to top,#fff,#fff 33px,#e6edf2 33px,#e6edf2 34px) 0 23px/100% 136px no-repeat}
+.an-bar{flex:1;min-width:44px;text-align:center}
+.an-bar svg{display:block;max-width:84px;margin:auto}
+#an .an-bar small{font-size:12px;white-space:nowrap;padding:2px 0 5px;background:white}
+.an-bar:hover{background:#2052790b}
+.an-rank{margin-top:17px;font-size:14px}
+.an-rank svg{display:block;margin-top:6px}
+.an-metric{padding:12px 0;border-top:1px solid #e4ebf0;font-size:14px}
+.an-metric:first-of-type{margin-top:15px}
+.an-pair h2 + .an-metric,.an-pair .an-row:has(h2)+.an-metric{margin-top:13px}
+.an-metric:last-child{padding-bottom:0}
+.an-metric strong{font-size:17px;color:#165985}
+.an-scroll{overflow:auto}
+#an table{border-collapse:collapse;width:100%;margin-top:14px;font-size:14px;text-align:right}
+#an th,#an td{padding:11px 9px;border-bottom:1px solid #e2eaf0}
+#an thead th{font-size:13px;color:#446076;background:#f0f5f8;font-weight:600}
+#an th:first-child{text-align:left}
+#an tbody tr:last-child>*{border-bottom:0}
+#an tbody tr:hover{background:#f3f8fc}
+.an-levels {margin-top:15px}
+.an-levels>div{padding-left:13px;border-left:3px solid #c9dce9;font-size:14px}
+.an-levels b{margin-left:10px;color:#20547b}
+#an .an-notes{font-size:13px;line-height:1.6}
+.an-empty{padding:35px;text-align:center}
+@media screen and (max-width:1210px){#an-filters {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:1040px){
+    .an-cards,.an-levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .an-pair {grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:650px){
+    #an-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
+    #an-filters :is(select,input){font-size:14px;padding:4px}
+    .an-row,.an-tools,.an-actions{gap:6px 9px}
+    #an .an-top{gap:14px}
+    #an-results,.an-cards,.an-pair {gap:10px}
+    .an-box{padding:14px}
+    .an-kpi{font-size:14px}
+    .an-kpi svg{display:none}
+    .an-kpi strong{font-size:27px}
+    #an small{font-size:12px}
+    #an .an-actions button {padding-inline:11px}
+}
+@media screen and (max-width:380px){
+    #an-filters {grid-template-columns:minmax(0,1fr)}
+    #an .an-actions button {flex:1}
+    .an-kpi{padding:12px 9px}
+}
+@media print{
+    body.dm-work:has(#an){background:white;--rail:0;--gap:0;color:black}
+    .dm-work main:has(#an)>header,#an .an-tools,#an-filters,#an-error{display:none!important}
+    .dm-work main:has(#an){padding:0!important;min-height:0}
+    .dm-work main:has(#an)>#dm-content{margin:0!important;padding:0;width:100%;border:0}
+    #an h1{font-size:19pt}
+    #an h2{font-size:12pt}
+    #an-results{display:block}
+    #an-results>div{margin:9px 0}
+    .an-scope{margin-block:8px}
+    .an-cards,.an-pair,.an-levels{gap:6px}
+    .an-box{padding:9px;box-shadow:none;break-inside:avoid}
+    .an-districts{break-inside:auto}
+    .an-top p,.an-kpi svg{display:none}
+    #an .an-kpi strong{font-size:18pt}
+    #an th,#an td,#an thead th{font-size:8pt;padding:5px 2px}
+    .an-scroll{overflow:visible}
+    .an-plot{flex-wrap:wrap;overflow:visible;background:none}
+    .an-bar{min-width:36px}
+    #an .an-bar small{font-size:8pt}
+    .an-plot svg{height:164px}
+    .an-metric,.an-rank{font-size:9pt;margin-top:6px;padding:5px 0}
+    #an .an-notes,#an small{font-size:8.5pt}
+    #an tr{break-inside:avoid}
+    #an,#an *{print-color-adjust:exact}
+}
+/* Use a full-width time axis for longer periods. */
+#an .an-pair:has(.an-bar:nth-child(10)){grid-template-columns:minmax(0,1fr)}
+#an .an-plot:has(.an-bar:nth-child(10)) .an-bar{min-width:28px}
+#an .an-plot:has(.an-bar:nth-child(10)) small{white-space:normal;margin-inline:auto;width:28px}
+#an .an-pair:has(.an-bar:nth-child(10)) .an-box:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));column-gap:22px}
+#an .an-pair:has(.an-bar:nth-child(10)) .an-box:last-child>.an-row{grid-column:1/-1}
+@media print{
+    #an .an-plot:has(.an-bar:nth-child(10)){gap:0}
+    #an .an-plot:has(.an-bar:nth-child(10)) .an-bar{min-width:19px}
+    #an .an-plot:has(.an-bar:nth-child(10)) small{font-size:7pt;width:19px}
+    #an .an-plot:has(.an-bar:nth-child(10)) text{font-size:9px}
+    #an .an-pair:has(.an-bar:nth-child(10)) .an-box:last-child{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media print{
+    #an:has(.an-bar:nth-child(10)) .an-box{padding:6px 8px}
+    #an:has(.an-bar:nth-child(10)) .an-metric{margin:0;padding:3px 0}
+    #an:has(.an-bar:nth-child(10)) :is(.an-levels,.an-rank,table){margin-top:5px}
+    #an:has(.an-bar:nth-child(10)) :is(th,td){padding-block:3px}
+    #an:has(.an-bar:nth-child(10)) .an-legend{margin-block:4px}
+    #an:has(.an-bar:nth-child(10)) #an-results>div{margin:5px 0}
+    #an:has(.an-bar:nth-child(10)) .an-notes{line-height:1.25}
+}

@@ -42,6 +42,28 @@
         </div>
         @endif
     </div>
+@can('reviewAny', \App\Models\Incident::class)
+    <a class="dm-panel dm-reports"
+       href="{{ route('officer.reviews.index') }}">
+
+        <span>
+            <b>Review reports</b>
+            <small>
+                Check pending incidents, locations and evidence.
+            </small>
+        </span>
+
+        <svg width="22" height="22"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             aria-hidden="true">
+
+            <path d="M4 12h15m-6-6 6 6-6 6"/>
+        </svg>
+    </a>
+@endcan
 
 @if ($user->active && in_array(
     $user->role?->code,
@@ -63,7 +85,19 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
         </a>
 @endif
-
-
-
+    @if($user->active && $user->hasVerifiedEmail())
+        @if($user->role->code === 'responder')
+            @include('teams.inbox')
+        @elseif($user->role->code === 'officer')
+            <a class="dm-panel dm-reports" href="{{ route('routing.assignments') }}">
+                <span>
+                    <b>Team assignments</b>
+                    <small>Assign available teams to your referrals and check their history.</small>
+                </span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6"/>
+                </svg>
+            </a>
+        @endif
+    @endif
 @endsection

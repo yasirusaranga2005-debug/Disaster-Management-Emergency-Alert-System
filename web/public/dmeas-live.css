@@ -1,0 +1,29 @@
+#live-summary { margin: 18px 0 22px; color: #17364b; min-width:0; }
+#live-summary[hidden] {display:none}
+#live-summary .ls-head { display:flex; flex-wrap:wrap; gap:5px 16px; align-items:center; justify-content:space-between; margin-bottom:10px; font-size:16px; }
+#ls-state { display:flex; align-items:center; gap:7px; font-size:13px; color:#496273; font-variant-numeric:tabular-nums; }
+#ls-state::before {content:""; flex:none; height:8px; width:8px; border-radius:50%; background:#698090}
+#ls-state[data-mode=live]::before {background:#168269}
+#ls-state[data-mode=paused]::before {background:#af5a15}
+#live-summary .ls-cards { display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+#live-summary .ls-cards a {display:grid; grid-template-columns:1fr auto; grid-template-rows:auto 1fr; align-items:center; gap:5px 10px; padding:16px 18px; color:#40586b; font-size:14px; line-height:1.35; background:white; text-decoration:none; border:1px solid #d5dfe5; box-shadow:0 2px 5px #17364b08; border-radius:10px; overflow-wrap:anywhere}
+#live-summary .ls-cards a:is(:hover,:focus-visible) {border-color:#1d688e; background:#f6fbff}
+#live-summary .ls-cards b { color:#17364b; font-size:27px; font-weight:700; line-height:1.25; font-variant-numeric:tabular-nums; }
+#live-summary svg { grid-row:1/3; grid-column:2; padding:10px; box-sizing:content-box; background:#e8f3f9; color:#1a5f86; border-radius:50%; }
+#live-summary a:nth-child(2) svg {background:#e5f5f0; color:#136455}
+#live-summary a:nth-child(3) svg {background:#f0eef9; color:#57458e}
+@media(max-width:980px){
+ #live-summary .ls-cards a {padding:13px}
+ #live-summary svg {padding:6px}
+}
+@media(max-width:740px){
+ #live-summary .ls-cards {grid-template-columns:minmax(0,1fr); gap:7px}
+ #live-summary .ls-cards a {grid-template-columns:auto 1fr auto; grid-template-rows:auto; padding:10px 13px}
+ #live-summary svg {grid-column:1; grid-row:1; width:18px; height:18px}
+ #live-summary .ls-cards b {font-size:21px}
+}
+#live-summary ~ .dm-reports + .dm-feature {margin-top:20px}
+@media(max-width:740px) {
+ #live-summary {margin:14px 0 16px}
+ #live-summary .ls-cards a {padding-block:8px}
+}

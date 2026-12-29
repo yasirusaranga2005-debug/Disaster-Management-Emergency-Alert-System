@@ -1,0 +1,63 @@
+DMEAS  |  STEP 50A  |  COURSEWORK INTEGRATION TESTS
+CS6003  •  Automated checks and individual test evidence
+
+Step 48 සහ OSRM port fix එක තියෙන project එක සඳහායි.
+Step 49 install කරන්න අවශ්‍ය නැහැ. මේක test kit එකක්. App එකට අලුත් feature එකක් එකතු කරන්නේ නැහැ.
+
+01   ZIP එක extract කරන්න
+
+Project එකේ web folder එකට අල්ලපු folder එක DMEAS-Coursework-Tests ලෙස තියාගන්න.
+Windows ඇතුළේ folder දෙකක් හැදුණොත් run.php තියෙන folder එක පහත තැනට ගන්න.
+
+    web\phpunit.reporting.xml
+    DMEAS-Coursework-Tests\run.php
+    DMEAS-Coursework-Tests\CourseworkIntegrationTest.php
+
+02   VS Code හි web folder එකෙන් PowerShell එකක් අරින්න
+
+සාමාන්‍ය terminal එකකින් run කරන්න. Database admin credentials අවශ්‍ය නැහැ.
+Laravel server, scheduler, OSRM සහ Docker Desktop අවශ්‍ය නැහැ.
+install.php, migrate හෝ --apply භාවිත කරන්න එපා. .env වෙනස් කරන්නත් අවශ්‍ය නැහැ.
+
+    php ..\DMEAS-Coursework-Tests\run.php --check
+
+Preflight OK ලැබුණොත් පමණක් ඊළඟ command එක දෙන්න.
+
+    php ..\DMEAS-Coursework-Tests\run.php
+
+Config cache එක ගැන error එකක් ආවොත් web folder එකේ php artisan config:clear දීලා
+--check නැවත run කරන්න. වෙනත් error එකක් නම් guard එක ඉවත් කරන්න එපා.
+phpunit.reporting.xml හි APP_ENV=testing, DB_CONNECTION=sqlite, DB_DATABASE=:memory:
+සහ DB_URL හිස්ව තැබීම ඇතුළු test settings force="true" විය යුතුයි.
+Runtime check එකෙන් Laravel හඳුනාගත් connection එකත් refresh කිරීමට පෙර බලනවා.
+CLI PHP සඳහා pdo_sqlite, SimpleXML සහ project dependencies තිබිය යුතුයි.
+
+03   Results
+
+අලුත් tests 9 පමණක් run වෙනවා. මේ kit එකේ සාර්ථක reference run එක 9 tests / 325 assertions.
+ඔයාගේ run එකේ terminal result එකම සටහන් කරන්න. FAIL, ERROR හෝ SKIP තිබුණොත් pass ලෙස ලියන්න එපා.
+Run එකකට වෙනම evidence-... folder එකක් මේ kit එක ඇතුළේ හැදෙනවා.
+
+    checks.txt    Test names and outcomes
+    results.xml   JUnit details including timings and failure locations
+    timings.csv   Three verification timings if the district test reaches its final step
+
+results.xml සහ failed test output තුළ PC එකේ paths පෙන්විය හැකියි. Share කරන්න කලින් බලන්න.
+Team එකේ එක් එක් කෙනා තමන් පරීක්ෂා කළ කොටසට Individual-Checks.md එකේ copy එකක් පුරවන්න.
+
+04   Scope
+
+All accounts, test coordinates, office links and reports are synthetic. The clock is fixed for
+repeatability. The five authority types are configured as internal DMEAS offices. No real agency
+is contacted. No browser push delivery, HTTP server, live road service or MySQL is needed.
+The failure test injects a temporary SQLite error on the fifth automatic referral, checks rollback
+and retries. The road test uses a simulated HTTP 503 response at the local port 15000.
+
+timings.csv uses a monotonic timer around each verification request inside Laravel, excluding
+fixture creation. The test submits three requests sequentially, one for each district, with 501
+eligible civilians per incident. It compares actual recipient IDs and agency IDs with the expected
+sets. These timings cannot establish concurrent user capacity, production latency, device delivery,
+uptime or disaster recovery. Test MySQL restoration separately on a disposable copy.
+The kit does not install routes, change application source files, create a real database, or
+modify Docker. Laravel can write ordinary compiled test views and logs under storage.
+

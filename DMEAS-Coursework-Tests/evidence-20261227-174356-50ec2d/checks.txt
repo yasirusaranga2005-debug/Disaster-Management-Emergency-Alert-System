@@ -1,0 +1,11 @@
+Coursework Integration (Tests\Feature\CourseworkIntegration)
+ [x] Only five matching offices receive one referral each after verification
+ [x] Confirmed radius controls personal alerts while the shared map protects private data
+ [x] Rejection and unauthorised decisions never publish a zone alert or referral
+ [x] Failure at the fifth office rolls back even the alerts and a retry delivers once
+ [x] Announcements follow original recipients after expiry and each status has new read state
+ [x] Receipt dispatch responder progress closure and analytics agree on one case
+ [x] A simulated local road outage preserves resources and alerts without a public fallback
+ [x] Only eligible accounts are notified even when their saved points are identical
+ [x] Three districts and 1503 recipients have no skipped repeated or cross zone alerts
+

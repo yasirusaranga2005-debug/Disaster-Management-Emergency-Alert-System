@@ -1,0 +1,22 @@
+.rf .fp-review {margin:17px 0}
+.rf .fp-review summary {padding:14px 18px;background:#f3f8fc}
+.rf .fp-review summary span {display:inline-block;font-weight:400;font-size:14px;margin-left:6px}
+.rf .fp-items {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px;margin:15px 0}
+.rf .fp-site {padding:13px 15px 16px;border-radius:7px;background:white;border:1px solid #c9d6de;min-width:0}
+.rf .fp-site:has(input:checked) {background:#eef8f5;border-color:#22876b}
+.rf .fp-site small:first-child {margin:0 0 6px;font-weight:600;color:#355f79}
+.rf .fp-site label,.rf .fp-confirm {display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:15px;margin:0;font-weight:600}
+.rf .fp-review input[type=checkbox] {width:18px;height:18px;min-width:18px;min-height:18px;accent-color:#18604f;margin:1px 0}
+.rf .fp-site p {margin:6px 0;font-size:14px}
+.rf .fp-confirm {margin:18px 0 14px}
+.rf .fp-sources {margin-top:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:5px 12px}
+.rf .fp-review a {color:#145476;text-decoration:underline;text-underline-offset:2px}
+.rf .rf-type[data-kind="Police"] {color:#213f78;background:#e2ecfd}
+.rf .rf-type[data-kind="Fire & rescue"] {color:#8d3517;background:#ffe9dc}
+.rf .fp-note {margin:12px 0 16px;display:block;line-height:1.5;color:#465e70;font-size:14px}
+.rf .fp-note a {color:#144d73}
+@media (max-width:630px) {
+ .rf .fp-review summary span {display:block;margin:4px 0 0 15px}
+ .rf .fp-review .rf-pad {padding:12px}
+ .rf .fp-review button {width:100%}
+}

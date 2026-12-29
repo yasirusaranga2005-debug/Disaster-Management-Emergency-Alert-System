@@ -128,3 +128,47 @@ Route::post('/reports', [
             ->name('my-reports.evidence');
 
     });
+    Route::middleware(['auth', 'auth.session'])
+    ->prefix('officer/reviews')
+    ->name('officer.reviews.')
+    ->controller(\App\Http\Controllers\OfficerReviewController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{reference}', 'show')->name('show');
+
+        Route::get('/{reference}/evidence/{media}', 'evidence')
+            ->whereNumber('media')->name('evidence');
+    });
+    Route::post('/officer/reviews/{reference}/decision',
+    \App\Http\Controllers\OfficerDecisionController::class
+    )->middleware([
+        'auth',
+        'auth.session',
+        'throttle:20,1,decisions'
+    ])->name('officer.reviews.decision');
+    Route::middleware(['auth', 'auth.session'])->name('routing.')->group(function () {
+    Route::get('/admin/authorities', [\App\Http\Controllers\AuthorityController::class, 'index'])
+        ->name('authorities');
+    Route::post('/admin/authorities', [\App\Http\Controllers\AuthorityController::class, 'save'])
+        ->middleware('throttle:30,1,authority')->name('save');
+
+    Route::get('/officer/routing', [\App\Http\Controllers\ReferralController::class, 'index'])
+        ->name('index');
+    Route::post('/officer/routing/{verification}/referrals',
+        [\App\Http\Controllers\ReferralController::class, 'store'])
+        ->whereNumber('verification')->middleware('throttle:30,1,referral')->name('store');
+});
+require __DIR__.'/team-dispatch.php';
+require __DIR__.'/local-alerts.php';
+require __DIR__.'/incident-map.php';
+require __DIR__.'/emergency-resources.php';
+require __DIR__.'/communication.php';
+require __DIR__.'/analytics.php';
+require __DIR__.'/history.php';
+require __DIR__.'/catalogue.php';
+
+
+require __DIR__.'/response-tracking.php';
+
+require __DIR__.'/dmeas-live-check.php';
+require __DIR__.'/dmeas-live-summary.php';

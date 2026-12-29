@@ -59,3 +59,16 @@ Artisan::command('dmeas:first-admin', function () {
         $this->info('Administrator created.');
     });
 });
+
+// Automatically remove expired civilian locations
+\Illuminate\Support\Facades\Schedule::call(fn () => \App\Services\LocalAlerts::purge())
+    ->name('dmeas:expire-alert-locations')->everyMinute();
+
+\Illuminate\Support\Facades\Schedule::call(fn () => \App\Services\ResponseTracking::purge())
+    ->name('dmeas:expire-team-points')->everyMinute();
+if (app()->environment('local')) {
+    \Illuminate\Foundation\DevCommands::artisan(
+        'schedule:work',
+        'scheduler'
+    );
+}

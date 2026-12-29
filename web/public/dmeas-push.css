@@ -1,0 +1,13 @@
+#bp{border-top:1px solid var(--line,#d4dfe5);padding:21px 22px;background:linear-gradient(175deg,#f5fafd,#fff 230px);text-align:left}
+#bp h2{display:flex;align-items:center;gap:7px;letter-spacing:-.025em;font-size:17px}
+#bp h2 svg{color:#215a80;flex-shrink:0}
+#bp p{font-size:14px;line-height:1.5;color:#42596b}
+#bp #bp-error,#bp #bp-test-status{background:#e7f3f1;border-left:3px solid #2b7d71;padding:9px 11px;color:#155546}
+#bp #bp-error{background:#fff5df;border-color:#b67f22;color:#724c13}
+#bp button{width:100%;min-height:44px;margin:11px 0 0;line-height:1.4;white-space:normal}
+#bp button:disabled{opacity:.65;cursor:wait}
+#bp details{padding:0;border:none;margin-top:14px}
+#bp summary{display:list-item;width:auto;text-align:left;background:none;color:#13547b;border:none;padding:4px 0;min-height:24px;font-size:14px}
+#bp details p{font-size:13px}
+#bp .la-pill.is-on{color:#125c48;background:#dff3eb}
+@media(max-width:650px){#bp{padding:15px}#bp h2{font-size:16px}}

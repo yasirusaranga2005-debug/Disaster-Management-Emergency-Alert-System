@@ -1,0 +1,55 @@
+/* Modal is moved out of the sticky header before it opens. */
+#dpr {
+    box-sizing:border-box; position:fixed; inset:0; margin:auto; border:0;
+    border-top:5px solid #eda737; border-radius:16px; padding:32px 36px 18px;
+    width:min(464px,calc(100vw - 32px)); max-width:none;
+    max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px);
+    overflow:auto; overscroll-behavior:contain;
+    background:white; text-align:center; color:#182f45;
+    box-shadow:0 24px 75px #081e3845,0 4px 18px #081e3824;
+    font:inherit; line-height:1.45;
+}
+#dpr::backdrop { background:rgba(13,34,54,.59); backdrop-filter:blur(2px) }
+html:has(#dpr[open]) { overflow:hidden }
+#dpr button,#dpr a {
+    display:flex; align-items:center; justify-content:center; border:0;
+    margin:0; padding:10px 12px; width:100%; min-height:44px; border-radius:7px;
+    font:inherit; font-weight:600; text-decoration:none; cursor:pointer;
+    color:#35546c; background:transparent; box-sizing:border-box;
+}
+#dpr #dpr-close { position:absolute; right:9px; top:9px; width:44px; border-radius:50%; color:#566f81 }
+#dpr button:hover { background:#eef4f8; color:#133c5e }
+#dpr .dpr-symbol {
+    display:grid; place-items:center; position:relative; width:76px; height:76px;
+    border-radius:50%; margin:0 auto 19px; background:#fff2d7; color:#a25708;
+}
+#dpr .dpr-symbol b {
+    position:absolute; right:-2px; bottom:0; border-radius:100%; width:29px; height:29px;
+    box-sizing:border-box; background:#b74324; color:white; border:3px solid white;
+    font:700 17px/23px "Segoe UI",sans-serif;
+}
+#dpr .dpr-label { color:#8d4e04; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1.65px }
+#dpr #dpr-title { margin:6px 0 10px; font-size:clamp(22px,3.25vw,26px); color:#172f47; letter-spacing:-.55px; line-height:1.22; text-wrap:balance }
+#dpr #dpr-info { color:#455f73; margin:0 auto 24px; font-size:16px; line-height:1.55; max-width:37ch; text-wrap:pretty }
+#dpr #dpr-go { min-height:48px; background:#185786; gap:10px; color:#fff }
+#dpr #dpr-go:hover { background:#123e61 }
+#dpr #dpr-go svg { flex:none }
+#dpr #dpr-later { margin-top:8px; font-size:14px }
+#dpr :is(button,a):focus-visible { outline:3px solid #2675ad; outline-offset:3px }
+#bp:target { scroll-margin-block:calc(var(--top,70px) + 16px) 100px }
+#bp:target:not(:has(#bp-badge.is-on)) {
+    outline:3px solid #da931c; outline-offset:-3px; border-radius:8px;
+    background:linear-gradient(165deg,#fff6e2,#fff 205px);
+}
+@media(max-width:500px) {
+    #dpr { padding:26px 22px 15px }
+    #dpr #dpr-info { font-size:15px; margin-bottom:20px }
+    #dpr .dpr-symbol { width:66px; height:66px; margin-bottom:17px }
+}
+@media(max-height:480px) {
+    #dpr { padding-block:18px 12px }
+    #dpr .dpr-symbol { display:none }
+    #dpr #dpr-info { margin-bottom:14px; max-width:none; font-size:14px }
+    #dpr #dpr-title { font-size:21px }
+    #dpr #dpr-later { margin-top:4px }
+}

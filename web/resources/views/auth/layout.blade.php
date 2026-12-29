@@ -199,7 +199,14 @@
 </head>
 
 @php
-    $dmSigned = request()->routeIs('dashboard', 'reports.create', 'my-reports.index') && request()->user();
+            $dmSigned = request()->routeIs(
+            'dashboard',
+            'reports.create',
+            'my-reports.index',
+            'officer.reviews.*',
+            'routing.*',
+            'alerts.*'
+            ) && request()->user();
 @endphp
 <body class="dm-ui {{ $dmSigned ? 'dm-work' : 'dm-guest' }}">
 
@@ -250,12 +257,18 @@
 
         <section id="dm-content" tabindex="-1">
 
-            @yield('content')
+            @if($dmSigned && request()->routeIs('dashboard') && request()->user()?->active
+            && in_array(request()->user()->role?->code, ['civilian','officer','responder','admin'], true)
+            && !in_array(request()->query('panel'), ['staff','invite'], true))
+            @include('dmeas-overview')
+        @endif
+        @yield('content')
 
         </section>
 
     </main>
 
+@if($dmSigned) @include('live-connection') @endif
 </body>
 
 </html>

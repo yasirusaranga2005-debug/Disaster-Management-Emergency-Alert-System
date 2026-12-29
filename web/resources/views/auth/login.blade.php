@@ -1,116 +1,26 @@
-@extends('auth.layout')
-
+@extends('auth.portal')
 @section('title', 'Sign in')
-
-@section('content')
-
-    <h1>Sign in</h1>
-    @if (session('notice'))
-    <p role="status">
-        {{ session('notice') }}
-    </p>
-    @endif
-
-    <p>
-        Use your DMEAS email address and password.
-    </p>
-
-    <!-- Login Error Messages -->
-
-    @if ($errors->any())
-
-        <div role="alert">
-
-            {{ $errors->first() }}
-
-        </div>
-
-    @endif
-
-    <!-- Login Form -->
-
-    <form method="POST"
-          action="{{ route('login.store') }}">
-
+@section('intro', 'Use your civilian or staff account to continue.')
+@section('caption', 'Your report history')
+@section('context', 'See the latest status and review earlier updates in My reports.')
+@section('fields')
+    <form method="POST" action="{{ route('login.store') }}">
         @csrf
-
-        <!-- Email Address -->
-
-        <label for="email">
-            Email address
-        </label>
-
-        <input
-            type="email"
-            id="email"
-            name="email"
-            maxlength="254"
-            value="{{ is_string(old('email')) ? old('email') : '' }}"
-            autocomplete="username"
-            required
-        >
-
-        <!-- Password -->
-
-        <label for="password">
-            Password
-        </label>
-
-        <input
-            type="password"
-            id="password"
-            name="password"
-            autocomplete="current-password"
-            required
-        >
-
-        <!-- Show Password -->
-
-        <label>
-
-            <input type="checkbox" id="show">
-
-            Show password
-
-        </label>
-
-        <!-- Login Button -->
-
-        <button type="submit">
-
-            Sign in
-
-        </button>
-
+        <label for="email">Email address</label>
+        <div class="field">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="username"
+                   value="{{ is_string(old('email')) ? old('email') : '' }}" required>
+        </div>
+        <div class="pair">
+            <label for="password">Password</label>
+            <a href="{{ route('password.request') }}">Forgot password?</a>
+        </div>
+        <div class="field">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn">Sign in <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
     </form>
-    <p>
-        <a href="{{ route('password.request') }}">
-        Forgot password?
-        </a>
-    </p>
-
-    <!-- Registration Link -->
-
-    <p>
-        New to DMEAS?
-
-        <a href="{{ route('register') }}">
-            Create a civilian account
-        </a>
-    </p>
-
-    <!-- Show and Hide Password -->
-
-    <script>
-
-        document.getElementById('show').onchange =
-            function () {
-
-                document.getElementById('password').type =
-                    this.checked ? 'text' : 'password';
-
-            };
-
-    </script>
-
+    <p class="alternate">New to DMEAS? <a href="{{ route('register') }}">Create a civilian account</a></p>
 @endsection

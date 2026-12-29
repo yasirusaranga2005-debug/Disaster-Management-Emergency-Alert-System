@@ -1,0 +1,59 @@
+/* Responder dashboard and the incident controls on Team assignments */
+.dm-work main:not(:has(.dm-nav)):has(#team-inbox) .dm-intro {
+    border:0; padding:0; box-shadow:none; background:transparent; margin:0 0 22px;
+}
+#team-inbox {color:var(--ink); overflow-wrap:anywhere; --rp-rule:1px solid #dae3eb}
+#team-inbox :is(h2,h3,small,p,ol,ul,dl,dt,dd,button,form) {margin:0}
+#team-inbox h2 {font-size:21px}
+#team-inbox h3 {font-size:19px; margin-top:2px; line-height:1.35}
+#team-inbox p {margin-top:4px; font-size:15px; color:#394f64}
+#team-inbox :is(small,dt) {display:block; color:#4e6476; font-size:14px}
+#team-inbox code {font:13px/1.5 Consolas,monospace; color:#4e6476}
+#team-inbox .rp-row {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:10px 18px}
+#team-inbox .rp-row > * {min-width:0}
+#team-inbox :is(.rp-team,.rp-job) {margin-top:14px; padding:20px 24px}
+#team-inbox .rp-team {border-left:4px solid #285b84; padding-left:21px}
+#team-inbox .rp-badge {font-weight:600; color:#254e73; background:#e4eff9; font-size:14px; padding:5px 11px; border-radius:4px}
+#team-inbox .ready {color:#20583e; background:#e2f2e8}
+#team-inbox details {margin-top:10px}
+#team-inbox summary,.ar .rp-history summary {cursor:pointer; color:#22527d; font-size:14px; font-weight:600; padding:4px 0}
+#team-inbox ul,.ar .rp-history ol {padding-left:20px; margin:5px 0 2px; font-size:14px; line-height:1.7}
+#team-inbox .rp-fields {display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:16px 0}
+#team-inbox dd {margin-top:3px; font-size:15px}
+#team-inbox .rp-location {border-top:var(--rp-rule); padding-top:14px; margin-bottom:5px}
+#team-inbox button {font-size:15px; padding:10px 16px; min-height:43px; width:auto; cursor:pointer}
+#team-inbox button:disabled {opacity:.65; cursor:wait}
+#team-inbox .rp-light,.ar button.rp-light {background:white; border:1px solid #a0b5c5; color:#1f4f78}
+#team-inbox .rp-light:hover,.ar button.rp-light:hover {background:#eff6fc}
+#team-inbox .rp-track {margin-top:16px; border-top:var(--rp-rule); padding-top:16px}
+#team-inbox .rp-steps {display:grid; grid-template-columns:repeat(4,1fr); padding:0; gap:10px; margin:14px 0 18px; list-style:none}
+#team-inbox .rp-steps li {display:flex; gap:8px; color:#4f687a; font-size:14px; align-items:flex-start}
+#team-inbox .rp-steps span {display:grid; place-items:center; width:24px; height:24px; border-radius:50%;
+    flex-shrink:0; border:1px solid #b6c7d3; font-size:13px; font-weight:600}
+#team-inbox .rp-steps small {font-size:13px; margin-top:3px}
+#team-inbox .recorded span {background:#267458; color:white; border-color:#267458}
+#team-inbox .next span {background:#224f75; color:white; border-color:#224f75}
+#team-inbox .rp-steps :is(.next,.recorded) {color:#18374f; font-weight:600}
+#team-inbox .rp-steps small {font-weight:400}
+#rp-dialog {width:min(720px,94%); max-height:90dvh; border:0; border-radius:8px; padding:20px; color:#19324a}
+#rp-dialog::backdrop {background:#0b243c99}
+#rp-map {height:clamp(205px,48vh,420px); margin-top:12px; background:#e7edf1; border:1px solid #bfcedd; border-radius:5px}
+#rp-map .leaflet-control-attribution {font-size:12px; white-space:normal}
+#rp-map .leaflet-control-attribution a {color:#245579}
+#rp-note:not(:empty) {padding:10px 14px; margin:12px 0; border-left:4px solid #247052; background:#e6f5ec; color:#195439}
+#rp-note.error:not(:empty) {border-color:#ae352d; color:#8f2820; background:#fff0eb}
+.ar .rp-situation {margin-top:18px; padding:13px 16px; border-radius:5px; background:#f2f6fa}
+.ar .rp-controls {display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+.ar .rp-controls form {max-width:100%}
+@media(max-width:740px) {
+    #team-inbox .rp-steps,#team-inbox .rp-fields {grid-template-columns:1fr 1fr}
+    #team-inbox .rp-fields div:last-child {grid-column:1/-1}
+    #team-inbox :is(.rp-team,.rp-job) {padding:16px}
+}
+@media(max-width:500px) {
+    #team-inbox .rp-steps {grid-template-columns:1fr}
+    #team-inbox .rp-steps li div {display:flex; flex-wrap:wrap; flex:1; justify-content:space-between; gap:4px}
+    #team-inbox .rp-steps small {margin:0}
+    #team-inbox .rp-track button,.ar .rp-controls :is(button,form) {width:100%}
+    #rp-dialog {padding:12px}
+}

@@ -1,0 +1,236 @@
+{
+  "resources/views/dmeas-overview.blade.php": [
+    [
+      "<div class=\"dv-note\">Coursework simulation · For training only</div>",
+      "<div class=\"dv-note\"><a href=\"{{ route('routing.resources') }}\">Find emergency services @include('dmeas-symbol',['dvIcon'=>'right'])</a></div>"
+    ]
+  ],
+  "public/dmeas-overview.css": [
+    [
+      "#dv-home .dv-note {margin-top:auto;",
+      "#dv-home .dv-note a {display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#15557a;font-weight:600;text-decoration:none}\n#dv-home .dv-note a:hover {text-decoration:underline}\n#dv-home .dv-note a svg {width:16px;height:16px}\n#dv-home .dv-note {margin-top:auto;"
+    ]
+  ],
+  "resources/views/alerts/index.blade.php": [
+    [
+      "Use a point for this demo. Your location is checked once when you request it.",
+      "Choose a point or request a one-time GPS reading."
+    ],
+    [
+      "Coursework simulation only. Device notifications are optional. Check this inbox for details.",
+      "Device notifications are optional. Check this inbox for updates."
+    ]
+  ],
+  "public/dmeas-push-sw.js": [
+    [
+      "body:test?'Coursework test only. No action required.':'Coursework simulation. Open Local alerts to see the latest update.'",
+      "body:test?'Test notification. No action required.':'Open Local alerts to review an update.'"
+    ]
+  ],
+  "public/dmeas-map.js": [
+    [
+      "Local demo · Confirmed centres and radii match alert targeting.",
+      "The centre and radius match alert targeting."
+    ],
+    [
+      "For coursework only. Do not use this map to decide whether you are safe.",
+      "The map cannot confirm safety. Follow official local guidance."
+    ]
+  ],
+  "resources/views/officer/review-queue.blade.php": [
+    [
+      "Demo values only. Check the reported pin and adjust the radius if needed.",
+      "Suggested radius only. Check the reported pin and adjust the radius if needed."
+    ]
+  ],
+  "tests/Feature/VerificationRoutingTest.php": [
+    [
+      "->assertSee('Demo values only')",
+      "->assertSee('Suggested radius only')->assertDontSee('Demo values only.')"
+    ]
+  ],
+  "resources/views/teams/tracking.blade.php": [
+    [
+      "A shared point comes from a responder’s device or a marked simulation.",
+      "Device readings and test points are labelled separately."
+    ]
+  ],
+  "public/dmeas-tracking.js": [
+    [
+      "' · Simulation'",
+      "' · Test point'"
+    ]
+  ],
+  "routes/emergency-resources.php": [
+    [
+      "Route::post('/demo', 'demo')",
+      "Route::post('/places', 'places')->middleware('throttle:8,1,resource-places')->name('routing.resources.places');\n        Route::post('/demo', 'demo')"
+    ]
+  ],
+  "app/Http/Controllers/EmergencyResourceController.php": [
+    [
+      "use App\\Services\\ResourceDirectory;",
+      "use App\\Services\\ResourceDirectory;\nuse App\\Services\\DirectoryPlaces;"
+    ],
+    [
+      "'admin'=>$role === 'admin', 'local'=>app()->environment('local','testing'),",
+      "'admin'=>$role === 'admin', 'local'=>DirectoryPlaces::examples(),"
+    ],
+    [
+      "'history'=>$history,'local'=>app()->environment('local','testing'),",
+      "'history'=>$history,'local'=>DirectoryPlaces::examples(),"
+    ],
+    [
+      "'Demo route approved.'",
+      "'Route approved for display.'"
+    ],
+    [
+      "    public function demo(Request $request)",
+      "    public function places(Request $request)\n    {\n        $this->access($request,true);\n        $input = Validator::make($request->post(), [\n            'places'=>['required','array','list','min:1','max:'.count(DirectoryPlaces::PLACES)],\n            'places.*'=>['bail','string','distinct:strict',Rule::in(array_keys(DirectoryPlaces::PLACES))],\n            'reviewed'=>['required','accepted'],\n        ], ['places.required'=>'Choose at least one facility to publish.'])->validate();\n        $count = DirectoryPlaces::publish((int)$request->user()->getKey(), $input['places']);\n        return to_route('routing.resources.manage')\n            ->with('notice', $count === 1 ? '1 facility published.' : $count.' facilities published.');\n    }\n\n    public function demo(Request $request)"
+    ]
+  ],
+  "app/Services/ResourceDirectory.php": [
+    [
+      "            ->map(static function ($r) {",
+      "            ->reject(static fn ($r) => !DirectoryPlaces::examples() && DirectoryPlaces::sample($r))\n            ->values()\n            ->map(static function ($r) {"
+    ],
+    [
+      "                return [\n                    'key'=>$r->resource_key,",
+      "                $service = null;\n                if ($r->kind === 'Response unit') {\n                    if (preg_match('/\\bpolice\\b/iu',$r->name)) $service = 'Police';\n                    elseif (preg_match('/\\bfire\\b/iu',$r->name)) $service = 'Fire & rescue';\n                }\n                return [\n                    ...($service ? ['service'=>$service] : []),\n                    'key'=>$r->resource_key,"
+    ],
+    [
+      "abort_unless(app()->environment('local','testing'),404);",
+      "abort_unless(DirectoryPlaces::examples(),404);"
+    ]
+  ],
+  "app/Services/ResourceRoute.php": [
+    [
+      "$demo ? !app()->environment('local','testing')",
+      "$demo ? !DirectoryPlaces::examples()"
+    ]
+  ],
+  "resources/views/finder/manage.blade.php": [
+    [
+      "<p class=\"rf-warn\">Coursework simulation only. Use fictional locations and public descriptions. Published details are visible to all verified roles.</p>",
+      "<link rel=\"stylesheet\" href=\"{{ asset('dmeas-directory.css') }}\">\n    <p class=\"fp-note\">Check the destination and its public details before publishing. Sample entries stay hidden from the public directory when sample resources are off.</p>"
+    ],
+    [
+      "    <div class=\"rf-grid\">",
+      "    @include('finder.places')\n    <div class=\"rf-grid\">"
+    ],
+    [
+      "{{ !$item->active || !$item->enabled ? 'Hidden' : 'Active' }}",
+      "{{ !$local && \\App\\Services\\DirectoryPlaces::sample($item) ? 'Hidden sample' : (!$item->active || !$item->enabled ? 'Hidden' : 'Active') }}"
+    ],
+    [
+      "I reviewed this demo route and approve it for display.",
+      "I checked this route and approve it for display."
+    ]
+  ],
+  "resources/views/finder/index.blade.php": [
+    [
+      "Explore shelters, hospitals, response units and supply points.",
+      "Find hospitals, police stations, fire services, shelters and supplies."
+    ],
+    [
+      "<p class=\"rf-warn\"><b>Training data only.</b> Locations and routes are fictional. Do not use them for real travel or emergencies.</p>",
+      "<link rel=\"stylesheet\" href=\"{{ asset('dmeas-directory.css') }}\">\n    <div class=\"fp-note\">Pins show approximate locations. Confirm access and availability with the facility. A listing does not dispatch a team.\n        @if($local)<strong>Sample resources enabled.</strong>@endif\n        <small>Selected location data © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener noreferrer\">OpenStreetMap contributors</a> · ODbL</small>\n    </div>"
+    ],
+    [
+      "{{ $item['kind'] }} ·",
+      "{{ $item['service'] ?? $item['kind'] }} ·"
+    ],
+    [
+      "Demo route withheld for area review.",
+      "Route withheld for area review."
+    ],
+    [
+      "<option value=\"\">All types</option>",
+      "<option value=\"\">All types</option>\n                <option value=\"Police\">Police</option>\n                <option value=\"Fire &amp; rescue\">Fire &amp; rescue</option>"
+    ],
+    [
+      "<span class=\"rf-exercise\">Training only</span>",
+      "<span class=\"rf-exercise\">No live road data</span>"
+    ],
+    [
+      "Unapproved exercise only. Road closures and access are unknown. Do not use for evacuation.",
+      "Road closures and access are unknown. This preview is not an approved evacuation route."
+    ],
+    [
+      "Simulation map of resources, confirmed areas and demo routes",
+      "Map of resources, confirmed areas and routes"
+    ],
+    [
+      "Dashed line = demo route",
+      "Dashed line = saved route"
+    ],
+    [
+      "asset('dmeas-finder.js').'?v=48'",
+      "asset('dmeas-finder.js').'?v=directory1'"
+    ]
+  ],
+  "tests/Feature/ResourceRouteTest.php": [
+    [
+      "->assertSee('Training only')",
+      "->assertSee('No live road data')->assertSee('not an approved evacuation route')"
+    ]
+  ],
+  "public/dmeas-finder.js": [
+    [
+      "Demo centres shown.",
+      "Confirmed centres shown."
+    ],
+    [
+      "&& (!kind.value || r.kind === kind.value)",
+      "&& (!kind.value || r.kind === kind.value || r.service === kind.value)"
+    ],
+    [
+      "[r.name,r.district,r.kind,r.info].some",
+      "[r.name,r.district,r.kind,r.info,r.service||''].some"
+    ],
+    [
+      "line.append(badge(r.kind),",
+      "line.append(badge(r.service || r.kind),"
+    ],
+    [
+      "+r.name),badge(r.kind));",
+      "+r.name),badge(r.service || r.kind));"
+    ],
+    [
+      "Approved demo route",
+      "Route approved for display"
+    ],
+    [
+      "Demo route withheld.",
+      "Route withheld."
+    ],
+    [
+      "Approved for this exercise. The line starts at a fixed training point, independent of your location.",
+      "Approved for display in DMEAS. This route starts at a fixed point. Confirm access with local authorities."
+    ],
+    [
+      "'Demo route start'",
+      "'Saved route start'"
+    ]
+  ],
+  "app/Services/VerifiedAreas.php": [
+    [
+      "'i.reference', 'd.name as district', 'c.name as category', 'v.confirmed_severity',",
+      "'i.reference', 'd.name as district', ReportLabel::category(), 'v.confirmed_severity',"
+    ],
+    [
+      "'i.reference','d.name as district','c.name as category','v.confirmed_severity','s.status'",
+      "'i.reference','d.name as district',ReportLabel::category(),'v.confirmed_severity','s.status'"
+    ]
+  ],
+  "app/Http/Controllers/LocalAlertController.php": [
+    [
+      "'d.name as district', 'c.name as category', 'i.reference'",
+      "'d.name as district', \\App\\Services\\ReportLabel::category(), 'i.reference'"
+    ],
+    [
+      "->first(['c.name as category', 'd.name as district', 's.status'",
+      "->first([\\App\\Services\\ReportLabel::category(), 'd.name as district', 's.status'"
+    ]
+  ]
+}

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Builder;
 
 #[Table(dateFormat: 'Y-m-d H:i:s.u')]
 #[Fillable([
@@ -71,5 +72,32 @@ class Incident extends Model
     {
         return $this->hasOne(StatusEvent::class, 'incident_id')
             ->latestOfMany('sequence_no');
+    }
+    public function verifications(): HasMany
+    {
+        return $this->hasMany(Verification::class)
+            ->orderBy('revision');
+    }
+
+    public function latestVerification(): HasOne
+    {
+        return $this->hasOne(Verification::class)
+            ->latestOfMany('revision');
+    }
+
+    public static function pendingReviewFor(User $officer): Builder
+    {
+        $query = static::query();
+
+        if (!$officer->isReviewOfficer()) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        return $query
+            ->where('reporter_id', '<>', $officer->getKey())
+            ->whereDoesntHave('verifications')
+            ->whereHas('latestStatus', fn ($q) =>
+                $q->where('status', 'Reported')
+            );
     }
 }

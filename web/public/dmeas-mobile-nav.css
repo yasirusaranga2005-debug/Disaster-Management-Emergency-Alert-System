@@ -1,0 +1,99 @@
+/* Step 41.1. This partial is loaded after the original feature styles. */
+#dm-more[hidden], #dm-sheet:not([open]), #dm-more-count[hidden] {display:none!important}
+@media screen and (max-width:850px), screen and (max-height:480px) {
+    /* One row, including the fallback when scripting is unavailable. */
+    .dm-work .dm-nav:has(>#dm-more) {
+        --bar-size:61px;
+        position:fixed;inset:auto 0 0;width:100%;height:auto;
+        display:flex!important;flex-flow:row nowrap;align-items:stretch;
+        background:#fff;border:0;border-top:1px solid #d5e1ea;
+        padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+        overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+        box-shadow:0 -3px 14px #1638530c;
+    }
+    .dm-work main:has(#dm-more)>#dm-content {
+        margin-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;
+    }
+    .dm-work .dm-nav:has(>#dm-more)>a, .dm-work .dm-nav>#dm-more {
+        position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;
+        flex:1 0 68px;gap:4px;width:auto;margin:0;min-height:var(--bar-size);min-width:0;
+        padding:6px 1px;border:0;border-radius:0;background:#fff;box-shadow:none;
+        font:500 12px/1.2 "Segoe UI",Arial,sans-serif;text-decoration:none;text-align:center;
+        color:#385267;cursor:pointer;white-space:nowrap;touch-action:manipulation;
+    }
+    .dm-work .dm-nav.dm-compact:has(>#dm-more)>a, .dm-work .dm-nav.dm-compact>#dm-more,
+    .dm-work .dm-nav:has(>#dm-more):not(:has(>a:nth-of-type(6)))>a {flex:1 1 0}
+    .dm-work .dm-nav:has(>#dm-more)>a>.dm-full {display:none}
+    .dm-work .dm-nav:has(>#dm-more)>a>.dm-short,
+    .dm-work .dm-nav>#dm-more>span {
+        display:inline;font:inherit;font-size:clamp(11px,3.2vw,13px)!important;
+        padding:0;margin:0;border:0;white-space:nowrap;
+    }
+    .dm-work .dm-nav:has(>#dm-more)>a>svg,#dm-more svg{flex:none;width:22px;height:22px}
+    .dm-work .dm-nav:has(>#dm-more)>a[aria-current],
+    .dm-work .dm-nav>#dm-more.dm-here, .dm-work .dm-nav>#dm-more[aria-expanded="true"] {
+        color:#105c8d;background:#eaf4fc;font-weight:700;
+    }
+    .dm-work .dm-nav:has(>#dm-more)>a[aria-current]::before,
+    .dm-work .dm-nav>#dm-more.dm-here::before {
+        content:"";position:absolute;top:0;height:3px;width:36px;background:#126697;border-radius:0 0 4px 4px;
+    }
+    .dm-work .dm-nav:has(>#dm-more)>a:active,.dm-work .dm-nav>#dm-more:active {background:#dfedf8}
+    .dm-work .dm-nav>#dm-more:focus-visible {outline-offset:-4px}
+    .dm-work .dm-nav:has(>#dm-more)>#cm-link b, #dm-more-count {
+        position:absolute;top:3px;left:calc(50% + 3px);right:auto;
+        display:inline-block;min-width:19px;margin:0;padding:0 3px;
+        border:2px solid white;border-radius:16px;
+        background:#ae362c;color:white;font:700 11px/16px "Segoe UI",Arial,sans-serif;
+    }
+    .dm-work .dm-nav:has(>#dm-more)>#cm-link b[hidden]{display:none}
+    html:has(#dm-sheet[open]),body:has(#dm-sheet[open]) {overflow:hidden}
+    #dm-sheet {
+        box-sizing:border-box;position:fixed;inset:auto 0 0;
+        margin:0 auto;padding:0 max(14px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+        width:min(100%,490px);max-width:100%;max-height:90vh;
+        max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px));
+        background:#fff;color:#1d3952;border:0;border-radius:20px 20px 0 0;
+        overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -12px 50px #112f4940;text-align:left;
+        font:400 16px/1.4 "Segoe UI",Arial,sans-serif;
+    }
+    #dm-sheet::backdrop {background:#0c243d80}
+    #dm-sheet .dm-sheet-head {
+        display:flex;align-items:center;justify-content:space-between;padding:10px 0 10px 9px;
+        border-bottom:1px solid #dae4eb;background:white;position:sticky;top:0;z-index:1;
+    }
+    #dm-sheet h2 {margin:0;font:700 21px/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:-.35px;color:#19344c}
+    #dm-sheet-close {
+        display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;
+        border-radius:50%;border:0;background:#eff4f8;color:#234868;cursor:pointer;
+    }
+    #dm-sheet-close:hover {background:#dcebf5}
+    #dm-sheet #dm-sheet-links {padding-top:6px}
+    #dm-sheet #dm-sheet-links>a {
+        display:flex;flex-direction:row;gap:13px;min-height:54px;justify-content:flex-start;
+        text-align:left;margin:0;padding:10px 12px;box-shadow:none;border-radius:10px;
+        color:#233d55;font-size:16px;line-height:1.35;scroll-margin-block:70px 12px;
+    }
+    #dm-sheet #dm-sheet-links .dm-short {display:none}
+    #dm-sheet #dm-sheet-links .dm-full {display:block;margin:0;padding:0;border:0;flex:1;font:inherit;overflow-wrap:anywhere}
+    #dm-sheet #dm-sheet-links>a>svg {color:#1c597e;flex:none}
+    #dm-sheet #dm-sheet-links>a::after {
+        content:"";width:7px;height:7px;flex:none;transform:rotate(45deg);
+        border-right:1.8px solid #7790a2;border-top:1.8px solid #7790a2;
+    }
+    #dm-sheet #dm-sheet-links>a[aria-current] {background:#e6f2fb;color:#12547d;font-weight:700}
+    #dm-sheet #dm-sheet-links>a[aria-current]::after {
+        transform:rotate(45deg);width:7px;height:13px;border:solid #145e89;border-width:0 2px 2px 0;
+    }
+    #dm-sheet #dm-sheet-links #cm-link b {position:static;margin:0}
+    #dm-sheet #dm-sheet-links>a:hover,#dm-sheet #dm-sheet-links>a:active {background:#f0f6fa}
+    #dm-sheet :focus-visible {outline:3px solid #1e689b;outline-offset:-3px}
+}
+@media screen and (max-height:480px) {
+    .dm-work .dm-nav:has(>#dm-more) {--bar-size:49px}
+    .dm-work .dm-nav:has(>#dm-more)>a, .dm-work .dm-nav>#dm-more {padding:4px 1px;gap:2px}
+    #dm-sheet #dm-sheet-links>a {min-height:48px}
+}
+@media print {
+    #dm-more, #dm-sheet {display:none!important}
+}

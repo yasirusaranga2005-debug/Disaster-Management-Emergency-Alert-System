@@ -1,0 +1,71 @@
+/* Authority inbox only. Uses the existing DMEAS signed-in layout. */
+.ar .ai { --ai-line:#d5dfe6; --ai-blue:#1e527b; min-width:0 }
+.ar .ai .ai-search { display:flex; align-items:end; gap:10px; flex-wrap:wrap }
+.ar .ai .ai-search label { margin:0; flex:1 1 270px; min-width:0 }
+.ar .ai .ai-search input { display:block; margin:6px 0 0; min-height:44px }
+.ar .ai .ai-search :is(button,a) { min-height:44px }
+.ar .ai .ai-tabs { display:flex; gap:6px 16px; margin:17px 0; flex-wrap:wrap;
+    border-bottom:1px solid #bccbd5 }
+.ar .ai-tabs a { color:#405567; display:inline-flex; gap:8px; min-height:45px; align-items:center;
+    text-decoration:none; border-bottom:3px solid transparent; margin-bottom:-1px; padding:6px }
+.ar .ai-tabs a[aria-current] { color:#163d60; font-weight:650; border-color:var(--ai-blue) }
+.ar .ai-tabs a b { font-weight:inherit }
+.ar .ai-tabs .ai-brief { display:none }
+.ar .ai-tabs a:hover { background:#eaf1f7 }
+.ar .ai-tabs span { border-radius:5px; background:#e2e9ee; padding:1px 7px;
+    font-size:13px; font-variant-numeric:tabular-nums }
+.ar .ai-tabs a[aria-current] span { background:var(--ai-blue); color:white }
+.ar .ai .ai-top { margin:16px 0 }
+.ar .ai .ai-top h2 { font-size:18px }
+.ar .ai-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,31%);
+    background:#fff; border:1px solid var(--ai-line); border-left:5px solid #b47a1e;
+    border-radius:8px; margin:13px 0; overflow:hidden }
+.ar .ai-card.received { border-left-color:#31725a }
+.ar .ai-card.history { border-left-color:#708091 }
+.ar .ai-card > div { padding:18px 22px; min-width:0 }
+.ar .ai-card .ai-state { background:#f9fbfc; border-left:1px solid var(--ai-line);
+    display:flex; flex-direction:column; gap:8px; align-items:flex-start; justify-content:center }
+.ar .ai-card h3 { margin-top:9px; font-size:19px; color:#173d5c }
+.ar .ai-card .ai-meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; font-size:14px }
+.ar .ai-card .ai-office { border-top:1px solid #e0e7ec; margin:13px 0 4px;
+    padding-top:12px; display:flex; gap:8px; align-items:center }
+.ar .ai-office svg { flex:none; color:#325d80 }
+.ar .ai-card .ai-state .ai-heading { font-size:15px; color:#80520b; font-weight:650 }
+.ar .ai-card .ai-state .ai-heading.saved { color:#1e684a }
+.ar .ai-card.history .ai-state .ai-heading { color:#475b6a }
+.ar .ai-card details { width:100%; margin:0 }
+.ar .ai-card summary { padding:10px 12px; line-height:1.45; font-size:15px; cursor:pointer;
+    min-height:44px; border:1px solid #275983; list-style:none; color:#1d507a;
+    background:#fff; border-radius:5px; font-weight:600; text-align:center }
+.ar .ai-card summary::-webkit-details-marker { display:none }
+.ar .ai-card summary:hover { background:#edf5fc }
+.ar .ai-card details:not([open]) .ai-cancel, .ar .ai-card details[open] .ai-open { display:none }
+.ar .ai .ai-card form { padding:0; margin-top:10px }
+.ar .ai-card form button { width:100%; margin-top:10px; min-height:44px }
+.ar .ai-card .chip.critical { background:#fbe8e7; color:#862924 }
+.ar .ai-card .chip.high { background:#fdf0d8; color:#784608 }
+.ar .ai-card .chip.low { background:#e8f3ed; color:#225841 }
+.ar .ai .ai-empty { background:white; padding:30px 18px; text-align:center; border-radius:8px;
+    border:1px solid var(--ai-line) }
+.ar .ai .ai-empty p { margin-top:6px }
+.ar .ai .ai-bottom { margin-top:16px }
+.ar .ai a:focus-visible,.ar .ai summary:focus-visible { outline:3px solid #3676af; outline-offset:2px }
+@media(max-width:1000px) {
+    .ar .ai-card { grid-template-columns:1fr }
+    .ar .ai-card .ai-state { border-left:0; border-top:1px solid var(--ai-line) }
+    .ar .ai-card .ai-state details { max-width:380px }
+}
+@media(max-width:550px) {
+    .ar .ai-card > div { padding:15px }
+    .ar .ai-card h3 { font-size:17px }
+    .ar .ai .ai-tabs { gap:0 8px; font-size:14px }
+    .ar .ai-tabs a { padding:5px 1px; gap:4px }
+    .ar .ai .ai-search label { flex-basis:100% }
+    .ar .ai .ai-search :is(button,a) { flex:auto }
+}
+@media(max-width:410px) {
+    .ar .ai .ai-tabs { display:grid; grid-template-columns:1fr 1.35fr .85fr; gap:2px }
+    .ar .ai-tabs a { flex-direction:column; justify-content:center; padding:7px 0; font-size:13px }
+    .ar .ai-tabs .ai-brief { display:inline }
+    .ar .ai-tabs .ai-long { display:none }
+}

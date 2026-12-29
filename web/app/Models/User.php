@@ -41,4 +41,23 @@ class User extends Authenticatable implements \Illuminate\Contracts\Auth\MustVer
     {
     return $this->hasMany(StatusEvent::class, 'actor_id');
     }
+    public function verificationDecisions(): HasMany
+    {
+        return $this->hasMany(
+            Verification::class,
+            'officer_id'
+        );
+    }
+
+    public function isReviewOfficer(): bool
+    {
+        return $this->exists && static::query()
+            ->whereKey($this->getKey())
+            ->where('active', true)
+            ->whereNotNull('email_verified_at')
+            ->whereHas('role', fn ($q) =>
+                $q->where('code', 'officer')
+            )
+            ->exists();
+    }
 }
