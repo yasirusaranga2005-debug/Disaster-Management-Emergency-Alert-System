@@ -56,6 +56,7 @@ final class LocalAlerts
                     DB::table('local_alerts')->insert($alerts);
                 }
             }, 'p.user_id', 'user_id');
+        \App\Jobs\DisasterEmail::afterVerification((int)$decision->id);
     }
 
     // One row per recipient and confirmed verification. A newer status makes it unread again.

@@ -90,7 +90,7 @@ class EmergencyResourceTest extends TestCase
         }
         $this->assertDatabaseCount('resource_versions',0);
         $this->actingAs($this->admin)->get(self::FIND)->assertOk()->assertSee('Manage resources');
-        $this->get(self::MANAGE)->assertOk()->assertSee('Load Matara demo');
+        $this->get(self::MANAGE.'?panel=import')->assertOk()->assertSee('Load Matara demo');
     }
 
     public function test_disabled_or_unverified_admin_cannot_read_or_write(): void
@@ -121,7 +121,7 @@ class EmergencyResourceTest extends TestCase
         $old = app()['env'];
         try {
             app()['env'] = 'production';
-            $this->actingAs($this->admin)->get(self::MANAGE)->assertDontSee('Load Matara demo');
+            $this->actingAs($this->admin)->get(self::MANAGE.'?panel=import')->assertDontSee('Load Matara demo');
             $this->get(self::FIND)->assertDontSee('Use demo point');
             $this->postJson(self::DEMO, ['_token'=>session()->token()])->assertNotFound();
         } finally { app()['env']=$old; }
@@ -159,7 +159,9 @@ class EmergencyResourceTest extends TestCase
         $this->save(['revision'=>1,'active'=>'0']+$data);
         $this->getJson(self::FEED)->assertJsonCount(0,'items');
         $this->get(self::FIND)->assertDontSee('Demo Shelter A');
-        $this->get(self::MANAGE)->assertSee('Hidden');
+        $this->get(self::MANAGE)->assertOk()->assertDontSee('Demo Shelter A');
+        $this->get(self::MANAGE.'?edit='.$data['resource_key'])->assertOk()
+            ->assertSee('Version history (2)')->assertSee('v2 · Demo Shelter A · Inactive');
         $this->assertDatabaseCount('resource_versions',2);
     }
 

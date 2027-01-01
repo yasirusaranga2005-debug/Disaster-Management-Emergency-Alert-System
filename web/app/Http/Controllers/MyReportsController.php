@@ -55,6 +55,7 @@ class MyReportsController extends Controller
     {
         $user = $this->reporter($request);
         $page = $user->reportedIncidents()
+            ->whereNotIn('incidents.reference', \App\Services\ExampleReview::hidden())
             ->with([
                 'category:id,name', 'district:id,name',
                 'media' => fn ($query) => $query->select('id', 'incident_id', 'mime_type')->orderBy('id'),

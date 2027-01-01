@@ -6,10 +6,25 @@
     <div id="ar-list">
         @fragment('list')
         <div id="ar-content" class="panel">
+            @php
+                $allRows = $items;
+                $includingInactive = request()->boolean('include_inactive');
+                $normalRows = $allRows->reject(static fn ($entry) => !$entry->active
+                    && \App\Services\ExampleReview::flagged($entry->name));
+                $omitted = $allRows->count() - $normalRows->count();
+                $items = $includingInactive ? $allRows : $normalRows;
+            @endphp
             <div class="row pad">
                 <h2>Authority directory ({{ $items->count() }})</h2>
                 @if($edit)<a href="{{ route('routing.authorities') }}">Add authority</a>@endif
             </div>
+            @if($omitted)
+                <div class="pad">
+                    <a href="{{ route('routing.authorities', $includingInactive ? [] : ['include_inactive'=>1]) }}">
+                        {{ $includingInactive ? 'Return to directory' : 'Show archived entries ('.$omitted.')' }}
+                    </a>
+                </div>
+            @endif
             @forelse($items as $item)
                 @php $ready = $item->active && $item->district_active && $item->categories && $item->officers; @endphp
                 <article class="card">
@@ -25,7 +40,9 @@
                     </div>
                 </article>
             @empty
+                @if($omitted)<p class="card">No other authorities to display.</p>@else
                 <p class="card">No authorities yet. Add your first authority to start matching verified reports.</p>
+                @endif
             @endforelse
         </div>
         @endfragment

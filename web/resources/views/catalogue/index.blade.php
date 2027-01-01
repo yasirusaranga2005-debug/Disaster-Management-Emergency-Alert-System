@@ -38,7 +38,7 @@
                 </span>
             </label>
             <label>Status
-                <select id="cl-filter"><option value="">All statuses</option><option value="1">Active</option><option value="0">Inactive</option></select>
+                <select id="cl-filter"><option value="">All statuses</option><option value="1" selected>Active</option><option value="0">Inactive</option></select>
             </label>
             <button class="plain" id="cl-clear" type="button">Clear filters</button>
         </div>

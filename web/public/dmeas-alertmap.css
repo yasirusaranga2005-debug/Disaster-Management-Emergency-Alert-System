@@ -1,0 +1,30 @@
+/* Finder controls are isolated from incident and responder maps. */
+#rf .am-range,#rf #rf-pages,#rf .am-reference,#rf #rf-symbols{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#rf .am-range{margin:10px 0}
+#rf .am-range label{margin:0;font-size:14px;font-weight:600}
+#rf .am-range select{margin:0;width:auto;min-height:38px;padding:5px 28px 5px 10px;font-size:14px;border-radius:7px}
+#rf .am-range small{font-size:13px}
+#rf .am-reference{font-size:14px;color:#775309;margin:8px 0}
+#rf .am-reference input{width:17px;height:17px;margin:0;flex:none}
+#rf #rf-pages{justify-content:space-between;padding:10px;border-top:1px solid #d6e3eb}
+#rf #rf-pages button{padding:7px;font-size:13px}
+#rf #rf-symbols{gap:7px 14px;background:#fff;padding:10px 15px;border-top:1px solid #dae6ed;font-size:13px}
+#rf #rf-symbols>span,#rf #rf-list .rf-type{display:inline-flex;gap:5px;align-items:center;line-height:1.4}
+#rf .am-icon{display:inline-grid;place-items:center;flex:none;color:white;width:21px;height:21px;border-radius:5px}
+#rf .am-icon svg{width:74%;height:74%;stroke:white;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.15}
+#rf #rf-map .rf-pin,#rf #rf-map .am-start{background:white;border:2px solid #fff;border-radius:9px;box-shadow:0 1px 5px #17384e75;box-sizing:border-box}
+#rf #rf-map .am-icon{width:100%;height:100%;border-radius:7px}
+#rf #rf-map .am-start,#rf #rf-map .am-start .am-icon{border-radius:50%}
+#rf #rf-map .am-start{box-shadow:0 0 0 5px #2065a439,0 1px 6px #15385b77}
+#rf #rf-map .am-start svg{fill:white}
+#rf #rf-map .rf-chosen{outline:3px solid #f9bc36;box-shadow:0 2px 8px 2px #4a370e77}
+#rf #rf-map .rf-pin:focus-visible{outline:4px solid #182533}
+#rf #rf-map .rf-danger::after{content:'!';position:absolute;top:-8px;right:-7px;background:#95211d;color:white;border-radius:50%;font:bold 12px/15px Arial;border:1.5px solid white;text-align:center;width:15px}
+#rf #rf-pages[hidden],#rf #rf-symbols[hidden],#rf .am-reference[hidden]{display:none}
+#rf .rf-row .rf-type{white-space:normal}
+#rf #rf-options button,#rf #rf-detail{overflow-wrap:anywhere}
+#rf #rf-map .am-count{position:absolute;bottom:-9px;left:19px;background:#152f45;border:1px solid white;color:white;min-width:18px;padding:1px 4px;font:bold 11px/14px Arial;border-radius:13px;text-align:center;box-shadow:0 1px 3px #17384e55}
+#rf #rf-map .am-count.am-mixed{background:#9e2922}
+#rf #rf-map .am-start.am-right::before,#rf #rf-map .am-start.am-left::before{content:'';position:absolute;top:12px;width:31px;border:1px solid white;background:#13447c;height:3px;box-sizing:border-box}
+#rf #rf-map .am-start.am-right::before{right:100%}
+#rf #rf-map .am-start.am-left::before{left:100%}

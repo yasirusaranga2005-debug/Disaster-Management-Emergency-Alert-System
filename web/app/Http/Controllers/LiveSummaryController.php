@@ -20,7 +20,7 @@ final class LiveSummaryController extends Controller
         $counts = match ($role) {
             'civilian' => [
                 LocalAlerts::feed($id)->whereColumn('a.read_sequence', '<', 's.sequence_no')->count(),
-                Incident::where('reporter_id', $id)->count(), $unread(),
+                Incident::where('reporter_id', $id)->whereNotIn('incidents.reference', \App\Services\ExampleReview::hidden())->count(), $unread(),
             ],
             'officer' => [
                 Incident::pendingReviewFor($user)->count(),

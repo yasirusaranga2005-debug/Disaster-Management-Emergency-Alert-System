@@ -11,7 +11,7 @@ final class ResourceAreas
         // Read the current directory and zones in the same transaction. Never read
         // the Civilian's alert location or the private incident text.
         [$zones, $items] = DB::transaction(static fn () => [
-            VerifiedAreas::current(), ResourceDirectory::visible(),
+            VerifiedAreas::current(), LankaSites::merge(ResourceDirectory::visible()),
         ]);
         foreach ($items as &$item) {
             $item['affected'] = [];

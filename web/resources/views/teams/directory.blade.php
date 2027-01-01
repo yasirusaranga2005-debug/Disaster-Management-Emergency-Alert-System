@@ -6,10 +6,25 @@
     <div id="ar-list">
         @fragment('list')
         <div id="ar-content" class="panel">
+            @php
+                $allRows = $teams;
+                $includingInactive = request()->boolean('include_inactive');
+                $normalRows = $allRows->reject(static fn ($entry) => !$entry->active && !$entry->job
+                    && \App\Services\ExampleReview::flagged($entry->name));
+                $omitted = $allRows->count() - $normalRows->count();
+                $teams = $includingInactive ? $allRows : $normalRows;
+            @endphp
             <div class="row pad">
                 <h2>Teams ({{ $teams->count() }})</h2>
                 <a href="{{ route('routing.authorities') }}">Authorities</a>
             </div>
+            @if($omitted)
+                <div class="pad">
+                    <a href="{{ route('routing.teams', $includingInactive ? [] : ['include_inactive'=>1]) }}">
+                        {{ $includingInactive ? 'Return to directory' : 'Show archived entries ('.$omitted.')' }}
+                    </a>
+                </div>
+            @endif
             @forelse($teams as $team)
                 <article class="card">
                     <div class="row">
@@ -32,7 +47,9 @@
                     </div>
                 </article>
             @empty
+                @if($omitted)<p class="card">No other teams to display.</p>@else
                 <p class="card">No teams yet. Select an authority and at least one responder to create your first available team.</p>
+                @endif
             @endforelse
         </div>
         @endfragment

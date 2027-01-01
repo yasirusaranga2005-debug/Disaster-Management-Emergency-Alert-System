@@ -54,13 +54,15 @@ final class DirectoryPlaces
 
     public static function examples(): bool
     {
-        return app()->environment('local','testing') && config('dmeas_directory.show_examples') === true;
+        return ExampleReview::tools() && config('dmeas_directory.show_examples') === true;
     }
 
     public static function sample(object $r): bool
     {
         return str_starts_with($r->resource_key, 'DEMO-')
             || preg_match('/^\s*(demo|test|fictional|sample)\b/i',$r->name) === 1
+            || ExampleReview::numbered($r->name)
+            || preg_match('/^\s*(?:coursework simulation|fictional location|sample resource|demo resource)\b/i',$r->name) === 1
             || preg_match('/\b(coursework simulation|training only|fictional location)\b/i',$r->description) === 1;
     }
 

@@ -27,6 +27,52 @@
         const z = focused();
         return origin || (z && !stale ? [z.lat,z.lng] : null);
     };
+    // Local SVG geometry only. Resource names never enter an HTML string.
+    const symbols = {
+        'Hospital':['#1466ab','M6 21V3h12v18M3 21h18M12 6v6M9 9h6M10 21v-5h4v5'],
+        'Medical centre':['#a5236a','M12 21C1 14 1 9 3 6Q7 1 12 7Q17 1 21 6C23 9 23 14 12 21ZM4 12h5l2-3 2 6 2-3h5'],
+        'Shelter':['#087466','M2 11L12 3l10 8M5 10v11h14V10M10 21v-7h4v7'],
+        'Police':['#3f4897','M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-6'],
+        'Fire & rescue':['#b44a09','M12 22C4 22 2 14 7 8l1 4q6-5 4-10c9 6 12 18 0 20ZM12 22q-5-3 1-9 5 7-1 9Z'],
+        'Supplies':['#8f6111','M3 7l9-4 9 4v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5'],
+        'Response unit':['#275976','M2 17V6h12v11h-4M14 9h5l3 5v3h-2M2 17h2M8 9v5M5.5 11.5h5M9 18a2.3 2.3 0 1 0-4.6 0 2.3 2.3 0 1 0 4.6 0M20 18a2.3 2.3 0 1 0-4.6 0 2.3 2.3 0 1 0 4.6 0'],
+        'Start':['#13447c','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 20q0-6 8-6t8 6Z']
+    };
+    symbols['Specialist care']=['#884293',symbols['Medical centre'][1]];
+    symbols['Ambulance station']=symbols['Response unit'];
+    function iconNode(type,risk=false) {
+        const [colour,path]=symbols[type] || symbols['Response unit'];
+        const icon=node('span',null,'am-icon');
+        icon.style.backgroundColor=risk?'#ac2227':colour;
+        icon.setAttribute('aria-hidden','true');
+        const ns='http://www.w3.org/2000/svg';
+        const svg=document.createElementNS(ns,'svg'), mark=document.createElementNS(ns,'path');
+        svg.setAttribute('viewBox','0 0 24 24');
+        mark.setAttribute('d',path);
+        svg.append(mark); icon.append(svg);
+        return icon;
+    }
+    const range=el('radius'), limit=()=>Number(range.value)*1000;
+    const includeRefs=el('references');
+    function legendIcons() {
+        const key=el('symbols');
+        key.replaceChildren();
+        const shown=new Set(rows.map(r=>r.service||r.kind));
+        if(origin) shown.add('Start');
+        for(const t of Object.keys(symbols)) {
+            if(!shown.has(t))continue;
+            const label=node('span',t);
+            label.prepend(iconNode(t)); key.append(label);
+        }
+        key.hidden=!key.childElementCount;
+    }
+    let page=0;
+    const batchSize=40;
+    function changePage(delta) {
+        page+=delta; selected=null; route=false; render(true);
+    }
+    el('back').onclick=()=>changePage(-1);
+    el('next').onclick=()=>changePage(1);
     const zoneName = z => z.category+' in '+z.district;
     const incidentURL = ref => {
         const url = new URL(root.dataset.mapUrl,location.href);
@@ -45,60 +91,61 @@
         const info = el('area-info');
         info.replaceChildren();
         if (z) {
-            const url = node('a',z.reference+' →');
+            const url = node('a','View incident →');
             url.href = incidentURL(z.reference);
             info.append(node('span',z.status+' · '+z.radius.toLocaleString('en-GB')+' m radius'),url);
         } else if (focusRef) {
-            info.append(node('strong','This area has closed or is unavailable. Showing the current directory.'));
+            info.append(node('strong','This area has closed or is unavailable. Choose a new starting point.'));
         } else {
-            info.textContent = 'Choose an incident to measure from its displayed centre.';
+            info.textContent = 'All open areas are checked.';
         }
         if (!zones.length) outside.checked = false;
     }
     function areaCounts(candidates) {
         const count = candidates.filter(affected).length;
-        const z = focused();
-        el('breakdown').textContent = stale ? 'Area checks paused' :
-            candidates.length-count+' outside · '+count+' inside';
+        el('breakdown').textContent = stale ? 'Area checks paused' : zones.length ?
+            (candidates.length-count)+' outside · '+count+' inside' : 'No mapped areas';
         outside.disabled = stale || !zones.length;
-        for (const name of ['shelter','hospital']) el(name).disabled = stale || !zones.length;
-        el('source').textContent = stale ? 'Last known areas only. Reconnect to check again.' :
-            origin ? 'Distances from your chosen point · straight lines only.' :
-            z ? 'Straight-line distances from the displayed area centre. Choose your own point below.' :
-            'Choose an incident or a starting point for nearby results.';
-        el('caution').textContent = stale ? 'Area filters and route display are paused.' :
-            'All open areas are checked, including overlaps. Outside does not confirm safety or availability.';
+        outside.parentElement.hidden=!zones.length;
+        for (const [id,type] of [['hospital','Hospital'],['shelter','Shelter'],['all','']]) {
+            el(id).setAttribute('aria-pressed',String(kind.value===type));
+        }
+        el('source').textContent=origin ? 'Straight line from '+sourceLabel()+
+            (source==='device' && accuracy!==null ? ' · accuracy about '+distance(accuracy) : '') :
+            point() ? 'Straight line from the incident centre. Tap “Use my location” for your distance.' :
+                'Use your location or pick a point to compare distances.';
+        el('caution').textContent=stale?'Area checks and routes are paused.':
+            'Outside a mapped area does not guarantee safety or availability.';
+        const activeFilters=[search.value.trim(),district.value,kind.value].filter(Boolean);
+        el('applied').textContent=activeFilters.length?' · '+activeFilters.join(' / '):'';
         el('zone-key').textContent = 'Red circles · affected areas. Red pins · facilities inside. '+
             (exact ? 'Confirmed centres shown.' : 'Approximate centres. Facility checks use confirmed coordinates. Previews include an 80 m margin around displayed areas.');
         el('zone-key').hidden = !map || !zones.length;
     }
     function nearby(type) {
-        if (stale || !zones.length) return;
-        if (!point()) {
-            el('place').open = true;
-            lat.focus();
-            status.textContent = 'Choose a point first, then select Nearest '+type.toLowerCase()+'.';
-            return;
+        if(ended) return;
+        kind.value=type;
+        search.value='';
+        if(type) {
+            district.value='';
+            outside.checked=zones.length>0;
         }
-        setPicking(false);
-        // A shortcut is an explicit new type search. Preserve the chosen district.
-        kind.value = type;
-        search.value = '';
-        outside.checked = true;
-        selected = null;
-        route = false;
-        render();
-        status.textContent = !rows.length ?
-            'No '+type.toLowerCase()+' outside all mapped areas'+(district.value?' in '+district.value:'')+'. Try a wider search.' :
-            'Nearest '+type.toLowerCase()+' outside mapped areas · '+rows[0].name+' · '+distance(rows[0].metres)+
-            (origin?' from your point.':' from the displayed centre.');
-        if (mobile()) status.scrollIntoView({block:'center'});
+        filtersChanged();
+        if(!point()) {
+            status.textContent='Choose your starting point above for distances. You can still browse the list.';
+            if(!waiting) locate.focus({preventScroll:true});
+        } else if (origin && mobile()) el('result-bar').scrollIntoView({block:'start'});
     }
-    el('shelter').onclick = () => nearby('Shelter');
-    el('hospital').onclick = () => nearby('Hospital');
+    el('shelter').onclick=()=>nearby('Shelter');
+    el('hospital').onclick=()=>nearby('Hospital');
+    el('all').onclick=()=>nearby('');
     selector.onchange = () => {
+        setPicking(false);
         focusRef = selector.value;
+        page=0; range.value='10'; includeRefs.checked=false;
+        outside.checked=!!focusRef;
         const url = new URL(location.href);
+        setServiceParam(url);
         if (focusRef) url.searchParams.set('focus',focusRef); else url.searchParams.delete('focus');
         history.replaceState(null,'',url);
         selected = null;
@@ -137,11 +184,11 @@
                 fillColor:'#e16741', fillOpacity:stale ? 0.04 : isFocus ? 0.18 : 0.08, weight:isFocus?3:2,
                 dashArray:isFocus?null:'6 5', interactive:false
             }).addTo(layers);
-            if (!single && (isFocus || all || !targeted || !rows.length)) bounds.extend(circle.getBounds());
+            if (!single && !origin && (isFocus || (!targeted && !rows.length))) bounds.extend(circle.getBounds());
         }
     }
     let selected = null, route = false, picking = false, map, layers, tiles, observer;
-    let busy = false, ended = false, stale = false, loading = false, timer, styled = false;
+    let busy = false, ended = false, stale = false, loading = false, timer;
     const mobile = () => matchMedia('(max-width:950px)').matches;
     const stage = () => { if (mobile()) el('stage').scrollIntoView({block:'start'}); };
     const radians = value => value * Math.PI / 180;
@@ -169,7 +216,7 @@
     // exercise can appear under Evacuation route.
     const planner = el('planner'), gate = el('gate'), mode = el('mode'), run = el('run');
     const legend = el('legend'), basicLegend = legend.textContent;
-    let revision = planner?.dataset.revision, preview, pending, expiry;
+    let revision = root.dataset.snapshot, preview, pending, expiry;
     const messages = {
         changed:'The directory changed. Review the current destination and try again.',
         start:'This start is in or near an affected area. No route can be suggested.',
@@ -200,15 +247,15 @@
         el('gate-wrap').hidden = !drill;
         el('consent-wrap').hidden = drill || !origin;
         el('from').hidden = drill;
-        el('from').textContent = origin ? 'From your selected point · '+origin.map(n=>n.toFixed(5)).join(', ') :
-            'Choose a point under Find nearest first.';
+        el('from').textContent = origin ? 'Start · '+sourceLabel()+(source==='device'&&accuracy!==null?' (±'+distance(accuracy)+')':'') :
+            'Set your start in step 1 with “Use my location” or “Pick on map”.';
         el('plan-copy').textContent = drill ?
             'Matara drill · fictional links from a training gate. Your personal starting point is not used.' :
-            'Driving preview from your selected point. Local OSRM uses a road map without live conditions.';
+            'Check a possible driving route. Road conditions are not live.';
         run.disabled = !!pending || stale || (!drill && (!origin || !el('consent').checked));
     }
     function offerPlan(r) {
-        if (!planner || stale || !['Hospital','Shelter'].includes(r.kind)) return;
+        if (r.referenceOnly || !planner || stale || !['Hospital','Shelter'].includes(r.kind)) return;
         if (r.held || affected(r)) {
             detail.append(node('small','Route preview unavailable for this destination while the area warning is active.'));
             return;
@@ -283,11 +330,11 @@
             el('gaps').textContent = drill ? 'Fictional training links. They may cross buildings or water on the base map.' :
                 'Unrouted gaps to the road · start '+body.gaps[0]+' m · end '+body.gaps[1]+' m. Gaps are excluded from the distance.';
             el('result').hidden = false;
-            el('view').textContent = map ? 'Fit preview' : 'Show on map';
+            el('view').textContent = map ? 'Fit preview' : 'Retry map';
             legend.dataset.preview = 'true';
             legend.textContent = drill ? 'Solid blue · Fictional drill links only. White dot · Training gate.' :
                 'Solid blue · Unapproved driving preview. White dots · Road endpoints.';
-            if (map) paint(true,true);
+            if (map) { paint(true,true); stage(); }
             expiry = setTimeout(()=>dropPlan('Preview expired. Calculate again to check current areas.'),120000);
         } catch {
             if (pending===call) dropPlan('No preview received. Check the connection and try again.');
@@ -334,30 +381,52 @@
         const query = search.value.trim().toLowerCase();
         const focus = document.activeElement?.dataset?.key, scroll = list.scrollTop;
         const from = point();
-        const candidates = items.filter(r => (!district.value || r.district === district.value)
+        range.disabled=!from;
+        el('basis').textContent=from?'from '+sourceLabel():'Choose a point to measure distance';
+        includeRefs.parentElement.hidden=!items.some(r=>r.referenceOnly) || !['','Shelter'].includes(kind.value);
+        // Without any usable origin never substitute an arbitrary distant "nearest" site.
+        const needPoint=!from && (!!focusRef || (!query && !district.value));
+        const candidates = (needPoint?[]:items).filter(r => (!r.referenceOnly || includeRefs.checked)
+            && (!district.value || r.district === district.value)
             && (!kind.value || r.kind === kind.value || r.service === kind.value)
             && [r.name,r.district,r.kind,r.info,r.service||''].some(s => s.toLowerCase().includes(query)))
-            .map(r => ({...r, metres:from ? metres(r, from) : null}));
+            .map(r => ({...r, metres:from ? metres(r, from) : null}))
+            .filter(r=>!from || r.metres<=limit());
         areaCounts(candidates);
-        rows = candidates.filter(r => stale || !outside.checked || !affected(r));
-        if (from || zones.length) rows.sort((a,b) => (!stale && (Number(affected(a))-Number(affected(b))))
+        rows = candidates.filter(r => !outside.checked || !affected(r));
+        rows.sort((a,b) => (!stale && (Number(affected(a))-Number(affected(b))))
             || (from && a.metres-b.metres) || a.name.localeCompare(b.name));
+        const size=rows.length;
+        if (selected && !fit) {
+            const pos=rows.findIndex(r=>r.key===selected);
+            if(pos>=0) page=Math.floor(pos/batchSize);
+        }
+        page=Math.max(0,Math.min(page,Math.ceil(size/batchSize)-1));
+        const first=page*batchSize;
+        rows=rows.slice(first,first+batchSize);
+        el('pages').hidden=size<=batchSize;
+        el('back').disabled=page===0; el('next').disabled=first+batchSize>=size;
+        el('showing').textContent=(first+1)+'–'+(first+rows.length)+' of '+size;
+        legendIcons();
         if (!rows.some(r => r.key === selected)) {
             selected = rows[0]?.key || null;
             route = false;
             fit = true;
         }
-        el('count').textContent = rows.length;
+        el('count').textContent = size;
         el('sort').textContent = zones.length && !stale && !outside.checked ? (from ? 'Outside first · distance' : 'Outside first · A–Z') : from ? 'Nearest first' : 'A–Z';
-        el('summary').textContent = origin ? 'Change or clear your starting point' : 'Find nearest · choose a starting point';
+        el('summary').textContent='Enter coordinates';
+        updateResult();
         list.replaceChildren();
         rows.forEach((r,i) => {
             const btn = node('button'), line = node('span',null,'rf-row');
             btn.type = 'button';
             btn.dataset.key = r.key;
-            line.append(badge(r.service || r.kind),node('span',from ? distance(r.metres) : r.district,'rf-distance'));
+            const type=badge(r.service || r.kind);
+            type.prepend(iconNode(r.service || r.kind,!stale && affected(r)));
+            line.append(type,node('span',from ? distance(r.metres) : r.district,'rf-distance'));
             btn.append(line,node('b',(i+1)+' · '+r.name),
-                node('small',r.district+' · '+(stale ? 'Check connection' : r.held ? 'Route withheld' : r.route ? 'Route approved for display' : 'No approved route')));
+                node('small',r.district+' · '+(r.referenceOnly?'Unconfirmed shelter site':stale ? 'Check connection' : r.held ? 'Route withheld' : r.route ? 'Route approved for display' : 'No approved route')));
             if (zones.length) {
                 const risk = affected(r);
                 btn.append(node('small',stale ? 'Area check paused' :
@@ -368,15 +437,43 @@
             list.append(btn);
             if (focus === r.key) btn.focus({preventScroll:true});
         });
-        if (!rows.length) list.append(node('p',candidates.length && outside.checked ? 'No results outside the mapped areas. Clear filters to see all destinations.' : items.length ? 'No match. Try clearing filters.' : 'No active resources.','rf-pad'));
+        if (!rows.length) list.append(node('p',el('best').textContent,'rf-pad'));
         list.scrollTop = fit ? 0 : scroll;
         show(fit, false);
     }
+    function updateResult() {
+        const r=rows.find(item=>item.key===selected);
+        el('jump').hidden=!r;
+        let note='';
+        const label=kind.value?kind.value.toLowerCase():'resource';
+        if (!items.length) {
+            note='No active resources in the directory.';
+        } else if(!r && !point() && (focusRef || (!search.value.trim() && !district.value))) {
+            note=focusRef?'Incident centre unavailable. Choose a starting point.':'Use your location or select an incident. Browse by district or name under More filters.';
+        } else if(!r && point() && !stale) {
+            note='No matching '+label+' within '+range.value+' km'+(outside.checked?' outside mapped areas':'')+'. Try a wider radius or another service.';
+        } else if(!r && stale) {
+            note='No matching results. Area checks are paused.';
+        } else if(!r) {
+            note=outside.checked && !stale?'No '+label+' matches outside mapped areas. Try another service or expand More filters.':
+                'No matching '+label+'. Try another service or clear filters.';
+        } else {
+            const nearest=page===0 && point() && !r.referenceOnly && rows[0]===r && !stale && !affected(r);
+            note=(r.referenceOnly?'Unconfirmed site · ':nearest?'Closest match · ':'Selected · ')+r.name+(r.metres!==null?' · '+distance(r.metres):' · '+r.district);
+            if(stale) note+=' · Area check paused';
+            else if (affected(r)) note+=' · Inside affected area';
+        }
+        el('best').textContent=note;
+        el('best').classList.toggle('nf-warn',!r || stale || affected(r));
+    }
     function choose(key,fromPin) {
+        if (picking && fromPin) return;
+        if (picking) setPicking(false);
         selected = key;
         route = false;
         show(true,true);
-        if (!fromPin) stage();
+        updateResult();
+        if (mobile()) el('jump').click();
     }
     function show(fit, single) {
         const index = rows.findIndex(r => r.key === selected);
@@ -397,7 +494,7 @@
             const title = node('div',null,'rf-row');
             title.append(node('h2',(index+1)+' · '+r.name),badge(r.service || r.kind));
             detail.append(title,node('p',r.district+' · '+r.info));
-            if (r.metres !== null) detail.append(node('b',distance(r.metres)+(origin?' from your point':' from the displayed centre')+' · straight line'));
+            if (r.metres !== null) detail.append(node('b',distance(r.metres)+' from '+sourceLabel()+' · straight line'));
             areaDetail(r);
             offerPlan(r);
             const area = node('div',null,'rf-route');
@@ -423,38 +520,39 @@
                 };
                 area.append(btn);
             }
-            detail.append(area,node('small','Last review · '+r.reviewed+' (Sri Lanka)'));
+            detail.append(area);
+            if (r.source) {
+                const link=node('a',r.source==='OSM'?'OpenStreetMap · '+r.key+' ↗':'NSDI shelters · '+r.key+' ↗');
+                link.target='_blank'; link.rel='noopener noreferrer';
+                link.href=r.source==='OSM'?'https://www.openstreetmap.org/'+({N:'node',W:'way',R:'relation'}[r.key[4]])+'/'+r.key.slice(5):
+                    'https://www.gisapps.nsdi.gov.lk/server/rest/services/Srilanka/All_Layers/MapServer/45';
+                detail.append(link);
+            } else detail.append(node('small','Last review · '+r.reviewed+' (Sri Lanka)'));
         }
         if (map) paint(fit,single);
     }
     function paint(fit,single,all=false) {
         layers.clearLayers();
-        const bounds = L.latLngBounds([]), groups = new Map();
+        const bounds = L.latLngBounds([]);
         const chosen = rows.find(r => r.key === selected);
         drawAreas(bounds,single,all);
         const z = focused();
+        if (point() && !rows.length) {
+            bounds.extend(L.latLng(point()).toBounds(2*limit()));
+        }
         const local = !all && !single && z && !origin && !stale;
         if (origin) {
-            L.circleMarker(origin,{radius:11,color:'#6a4915',weight:2,fillColor:'#ffc444',fillOpacity:1})
-                .bindTooltip('Your chosen point').addTo(layers);
-            if (!single) bounds.extend(origin);
+            if(source==='device' && accuracy && accuracy<5000) {
+                L.circle(origin,{radius:accuracy,color:'#996618',fillColor:'#ffc444',fillOpacity:.12,weight:1,interactive:false}).addTo(layers);
+            }
+            if (!single || (!all && !route)) bounds.extend(origin);
         }
         rows.forEach((r,i) => {
-            const point = [r.lat,r.lng], key = point.join(',');
-            if (!groups.has(key)) groups.set(key,[]);
-            groups.get(key).push({r,i});
-            if (r.key === selected || (!single && (!local || r.metres <= Math.max(10000, z.radius * 2)))) bounds.extend(point);
+            const point = [r.lat,r.lng];
+            const inView=origin ? r.metres<=Math.max(3500,(chosen?.metres||0)*1.2) :
+                !local || r.metres<=Math.max(10000,z.radius*2);
+            if(r.key===selected || (!single && (all || inView))) bounds.extend(point);
         });
-        for (const group of groups.values()) {
-            const n = group.findIndex(e => e.r.key === selected);
-            const {r,i} = group[Math.max(0,n)];
-            const icon = L.divIcon({className:'rf-pin'+(!stale && affected(r)?' rf-danger':'')+(n>=0 ? ' rf-chosen' : ''),html:String(i+1),iconSize:[32,32]});
-            const label = r.name+(stale?' · Area check paused':affected(r)?' · Inside affected area':'')+(group.length>1 ? ' · click to cycle' : '');
-            const m = L.marker([r.lat,r.lng],{icon,title:label,zIndexOffset:n>=0 ? 1000 : 0})
-                .bindTooltip(node('span',label)).addTo(layers);
-            m.getElement().setAttribute('aria-label',label);
-            m.on('click',() => choose(group[(n+1)%group.length].r.key,true));
-        }
         if (route && !stale && chosen?.route) {
             const path = chosen.route.points;
             L.polyline(path,{color:'#742c83',weight:5,smoothFactor:0,dashArray:'9 7',interactive:false}).addTo(layers);
@@ -462,45 +560,76 @@
             path.forEach(p => bounds.extend(p));
         }
         paintPreview(bounds);
-        if (fit && bounds.isValid()) map.fitBounds(bounds,{padding:[32,32],maxZoom:16,animate:false});
+        if (fit && bounds.isValid()) map.fitBounds(bounds,{padding:[32,32],maxZoom:origin?15:16,animate:false});
         else if (fit) map.setView([7.7,80.7],7);
+        const groups=[];
+        // Cluster nearby screen positions, preserving the selected marker and warning class.
+        const ordered=rows.map((r,i)=>({r,i})).sort((a,b)=>Number(b.r.key===selected)-Number(a.r.key===selected));
+        for (const entry of ordered) {
+            const r=entry.r, pt=map.latLngToLayerPoint([r.lat,r.lng]);
+            const group=groups.find(g=>Math.abs(pt.x-g.pt.x)<32 && Math.abs(pt.y-g.pt.y)<32);
+            if(group) group.members.push(entry);
+            else groups.push({pt,members:[entry]});
+        }
+        if (origin) {
+            const pt=map.latLngToLayerPoint(origin);
+            // Keep the actual starting coordinate anchored even at a crowded zoom.
+            const score=x=>Math.min(999,...groups.map(g=>Math.max(Math.abs(g.pt.x-pt.x-x),Math.abs(g.pt.y-pt.y))));
+            const offset=score(0)<37?(score(48)>=score(-48)?48:-48):0;
+            if (offset) L.circleMarker(origin,{radius:4,weight:2,color:'#fff',fillColor:'#123f6c',fillOpacity:1,interactive:false}).addTo(layers);
+            const cls='am-start'+(offset>0?' am-right':offset<0?' am-left':'');
+            L.marker(origin,{icon:L.divIcon({className:cls,html:iconNode('Start'),iconSize:[32,32],iconAnchor:[16-offset,16]}),
+                zIndexOffset:700,keyboard:false,interactive:false}).addTo(layers);
+        }
+        for (const group of groups.map(g=>g.members)) {
+            group.sort((a,b)=>a.i-b.i);
+            const n = group.findIndex(e => e.r.key === selected);
+            const {r,i} = group[Math.max(0,n)];
+            const same=group.every(o=>o.r.lat===r.lat && o.r.lng===r.lng);
+            const canZoom=group.length>1 && !same && map.getZoom()<map.getMaxZoom();
+            const icon = L.divIcon({className:'rf-pin'+(!stale && affected(r)?' rf-danger':'')+(n>=0 ? ' rf-chosen' : ''),html:iconNode(r.service||r.kind,!stale && affected(r)),iconSize:[32,32]});
+            const label = (r.service||r.kind)+' · '+r.name+(r.referenceOnly?' · Unconfirmed site':'')+(stale?' · Area check paused':affected(r)?' · Inside affected area':'')+(canZoom ? ' · '+group.length+' places. Zoom in' : group.length>1 ? ' · click to cycle' : '');
+            const m = L.marker([r.lat,r.lng],{icon,title:label,zIndexOffset:n>=0 ? 1000 : 0})
+                .bindTooltip(node('span',label)).addTo(layers);
+            m.getElement().setAttribute('aria-label',label);
+            if (group.length>1) {
+                const count=node('span',String(group.length),'am-count');
+                count.setAttribute('aria-hidden','true');
+                m.getElement().append(count);
+                if (!stale && group.some(item=>affected(item.r))) {
+                    count.classList.add('am-mixed');
+                    m.getElement().setAttribute('aria-label', label+' · includes an affected site');
+                }
+            }
+            m.on('click',() => {
+                if (picking) return;
+                if (canZoom) map.setView([r.lat,r.lng],Math.min(map.getMaxZoom(),map.getZoom()+2),{animate:false});
+                else choose(group[(n+1)%group.length].r.key,true);
+            });
+        }
+
     }
-    const asset = (ext,integrity) => new Promise((resolve,reject) => {
-        const file = node(ext==='js'?'script':'link');
-        const url = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.'+ext;
-        file.integrity=integrity;
-        file.crossOrigin='anonymous';
-        if (ext==='js') file.src=url;
-        else { file.rel='stylesheet'; file.href=url; }
-        const t=setTimeout(() => file.onerror(),12000);
-        file.onload=()=>{clearTimeout(t); resolve();};
-        file.onerror=()=>{clearTimeout(t);file.remove();reject(new Error());};
-        document.head.append(file);
-    });
     async function loadMap() {
         if (map) return true;
         if (ended || loading) return false;
         loading = open.disabled = true;
-        open.textContent='Loading map…';
+        open.hidden=true;
+        el('map-state').textContent='Loading map…';
         try {
-            if (!styled) {
-                await asset('css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=');
-                styled=true;
-            }
-            if (!window.L) await asset('js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=');
+            if (!window.L) throw new Error('Map library missing');
             if (ended) return false;
             canvas.hidden=false;
             map=L.map(canvas,{scrollWheelZoom:false,minZoom:2,maxZoom:19,zoomAnimation:false}).setView([7.7,80.7],7);
             layers=L.layerGroup().addTo(map);
+            map.on('zoomend',()=>requestAnimationFrame(()=>{ if(!ended && map) paint(false,false); }));
             paint(true,false);
             tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-                noWrap:true,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+                noWrap:true,maxZoom:19,referrerPolicy:'origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
             }).on('tileerror',()=>el('tiles').hidden=false).addTo(map);
             map.on('click',e=>{
                 if (!picking) return;
-                lat.value=e.latlng.lat.toFixed(6);
-                lng.value=e.latlng.wrap().lng.toFixed(6);
-                nearest();
+                if(Math.abs(e.latlng.lat)>85) return;
+                applyPoint(Number(e.latlng.lat.toFixed(6)),Number(e.latlng.wrap().lng.toFixed(6)),'map');
             });
             el('intro').hidden=true;
             el('legend').hidden=el('fit').hidden=false;
@@ -515,48 +644,175 @@
             map?.remove();
             map=null;
             canvas.hidden=true;
+            el('intro').hidden=false;
+            el('map-state').textContent='Map unavailable. You can still use your location and browse the list.';
+            open.hidden=false;
             open.textContent='Retry map';
-            status.textContent='Map unavailable. Use the list or type coordinates.';
             return false;
         } finally { loading=open.disabled=false; }
     }
+    // No storage, URL coordinates, alert location or tracking. One request per button press.
+    const locate=el('locate'), geo=el('geo');
+    let generation=0, waiting=false, source='', accuracy=null, pickedAt='', deadline;
+    const sourceLabel=()=>source==='device'?'your location':source==='map'?'map pin':origin?'entered point':'incident centre';
+    function geoNote(text='',warn=false) {
+        geo.hidden=!text;
+        geo.textContent=text;
+        geo.classList.toggle('is-error',warn);
+    }
+    function cancelRequest() {
+        ++generation;
+        clearTimeout(deadline);
+        waiting=false;
+        locate.removeAttribute('aria-busy');
+        el('locate-label').textContent=source==='device'?'Update location':'Use my location';
+        el('remove').hidden=!origin;
+    }
     function setPicking(value) {
-        if (value) dropPlan();
+        if (value) {
+            cancelRequest();
+            if(!origin || source!=='device') geoNote();
+            dropPlan();
+        }
         picking=value;
         pick.setAttribute('aria-pressed',String(value));
         pick.textContent=value?'Cancel pick':'Pick on map';
+        el('picking').hidden=!value;
         canvas.style.cursor=value?'crosshair':'';
-        status.textContent=value?'Tap an empty point on the map to sort by distance.':'';
+        status.textContent='';
     }
-    function nearest() {
+    function applyPoint(x,y,method,precision=null) {
         setPicking(false);
-        if (!lat.reportValidity() || !lng.reportValidity()) return;
-        origin=[Number(lat.value),Number(lng.value)];
-        selected=null;
+        source=method;
+        page=0;
+        if(!origin && zones.length) outside.checked=true;
+        origin=[x,y];
+        accuracy=precision;
+        pickedAt=method==='device'?new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit'}):'';
+        cancelRequest();
+        geoNote();
+        // Device coordinates never populate input fields or alert preferences.
+        lat.value=method==='device'?'':x.toFixed(6);
+        lng.value=method==='device'?'':y.toFixed(6);
+        el('place').open=false;
         route=false;
+        selected=null;
         render();
-        status.textContent=zones.length && !stale ? 'Outside mapped areas first · straight-line distances only.' : 'Nearest first · straight-line distances only.';
+        if (method==='device') {
+            const coarse=precision!==null && precision>500;
+            geoNote('Location at '+pickedAt+' (Sri Lanka)'+(precision===null?'':' · accuracy about '+distance(precision))+
+                (coarse?'. Approximate position. Check the start marker or pick a point.':'.'),coarse);
+            if (!coarse && mobile() && kind.value && rows.length && !stale) {
+                el('result-bar').scrollIntoView({block:'start'});
+            }
+        } else if(method==='map' && mobile()) {
+            el('result-bar').scrollIntoView({block:'start'});
+        }
     }
-    el('nearest').onclick=nearest;
-    if (el('demo')) el('demo').onclick=()=>{lat.value='5.955000';lng.value='80.540000';nearest();};
+    function locateOnce() {
+        if(ended || document.hidden) return;
+        if(waiting) { cancelRequest(); geoNote('Location request cancelled.');return; }
+        setPicking(false);
+        cancelRequest();
+        const id=generation;
+        const fail=reason=>{
+            if(ended || id!==generation) return;
+            cancelRequest();
+            geoNote(reason+(origin?' Previous start kept.':'')+' Pick a point on the map or use More filters.',true);
+        };
+        if (!window.isSecureContext) return fail('Device location needs HTTPS or a local browser on this computer.');
+        let geolocation;
+        try { geolocation=navigator.geolocation; } catch { return fail('Location is blocked by the browser.'); }
+        if (!geolocation) return fail('Location is unavailable in this browser.');
+        waiting=true;
+        locate.setAttribute('aria-busy','true');
+        el('locate-label').textContent='Cancel request';
+        el('remove').hidden=true;
+        geoNote('Allow location access to check your position once.');
+        const late=()=>fail('Location timed out. Try again.');
+        deadline=setTimeout(late,22500);
+        try {
+            geolocation.getCurrentPosition(position=>{
+                if(ended || document.hidden || id!==generation) return;
+                const {latitude:x,longitude:y,accuracy:a}=position?.coords||{};
+                if (![x,y].every(Number.isFinite)||Math.abs(x)>85||Math.abs(y)>180)
+                    return fail('No valid position was returned.');
+                applyPoint(x,y,'device',Number.isFinite(a)&&a>=0?a:null);
+            },e=>{
+                if (e?.code===3) return late();
+                fail(e?.code===1?'Location blocked. Allow it in site settings to try again.':'Position unavailable. Check device location settings.');
+            },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+        } catch { fail('This browser could not access your location.'); }
+    }
+    function nearest(method='manual') {
+        if (!lat.reportValidity()||!lng.reportValidity()) return;
+        applyPoint(lat.valueAsNumber,lng.valueAsNumber,method);
+    }
+    locate.onclick=locateOnce;
+    el('nearest').onclick=()=>nearest();
+    if(el('demo')) el('demo').onclick=()=>applyPoint(5.955,80.54,'manual');
     pick.onclick=async()=>{
         if (picking) return setPicking(false);
-        if (await loadMap()) { setPicking(true); stage(); }
+        if (await loadMap()) {
+            setPicking(true);
+            el('stage').scrollIntoView({block:'start'});
+        }
     };
-    el('remove').onclick=()=>{
+    el('cancel-pick').onclick=()=>setPicking(false);
+    el('jump').onclick=()=>{
+        detail.focus({preventScroll:true});
+        detail.scrollIntoView({block:'start'});
+    };
+    el('to-list').onclick=()=>el('options').scrollIntoView({block:'start'});
+    function clearPoint() {
         setPicking(false);
+        page=0; origin=null; source=''; accuracy=null; pickedAt='';
+        cancelRequest();
+        geoNote();
         lat.value=lng.value='';
-        origin=null;
-        route=false;
+        route=false; selected=null;
         render();
+    }
+    el('remove').onclick=clearPoint;
+    window.addEventListener('pagehide',()=>{
+        if (ended) return;
+        cancelRequest();
+        if(origin || picking) clearPoint();
+        geoNote();
+        lat.value=lng.value='';
+    });
+    document.addEventListener('visibilitychange',()=>{
+        if(document.hidden && waiting && !ended) {
+            cancelRequest();
+            geoNote('Request cancelled while away. Tap “Use my location” to retry.');
+        }
+    });
+    open.onclick=async()=>{
+        if (!window.L) {location.reload();return;}
+        if(await loadMap()) stage();
     };
-    open.onclick=async()=>{ if (await loadMap()) stage(); };
     el('fit').onclick=()=>paint(true,false,true);
     el('retry').onclick=()=>{el('tiles').hidden=true;tiles.redraw();};
-    search.oninput=district.onchange=kind.onchange=outside.onchange=()=>{
-        status.textContent='';selected=null;route=false;render();
+    function setServiceParam(url) {
+        if (['Hospital','Shelter'].includes(kind.value)) url.searchParams.set('near',kind.value.toLowerCase());
+        else url.searchParams.delete('near');
+    }
+    function filtersChanged() {
+        page=0;
+        const url=new URL(location.href);
+        setServiceParam(url);
+        if(url.href!==location.href) history.replaceState(history.state,'',url);
+        setPicking(false);
+        selected=null;route=false;
+        render();
+    }
+    search.oninput=district.onchange=kind.onchange=outside.onchange=range.onchange=includeRefs.onchange=filtersChanged;
+    el('clear').onclick=()=>{
+        search.value=district.value=kind.value='';
+        range.value='10';includeRefs.checked=false;
+        outside.checked=!!point() && !!zones.length;
+        filtersChanged();
     };
-    el('clear').onclick=()=>{search.value=district.value=kind.value='';outside.checked=false;status.textContent='';selected=null;route=false;render();};
     function warning(text) {
         el('warning').hidden=false;
         el('warning').textContent=text;
@@ -564,12 +820,16 @@
     }
     function expire() {
         ended=true;
+        cancelRequest();
         resetPreview();
+        lat.value=lng.value='';
         clearInterval(timer);
         observer?.disconnect();
         map?.remove();
         items=rows=[];
         origin=null;
+        source='';accuracy=null;zones=[];
+        el('body').replaceChildren();
         el('body').remove();
         warning('Access changed. Sign in again to reload resources.');
     }
@@ -587,10 +847,15 @@
         const controller=new AbortController();
         const t=setTimeout(()=>controller.abort(),10000);
         try {
-            const res=await fetch(root.dataset.feed,{headers:{Accept:'application/json'},cache:'no-store',
+            const res=await fetch(root.dataset.feed,{headers:{Accept:'application/json',...(!stale && revision ? {'X-DMEAS-Snapshot':root.dataset.admin+'-'+revision}:{})},cache:'no-store',
                 credentials:'same-origin',signal:controller.signal});
             if (res.redirected || [401,403,419].includes(res.status)) return expire();
             if (!res.ok) throw new Error();
+            if(res.status===204) {
+                if (navigator.onLine===false || stale) return pause();
+                sync.textContent='Checked '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Colombo'})+' · Every 5 seconds';
+                return;
+            }
             const next=await res.json();
             if (!Array.isArray(next.items) || typeof next.admin!=='boolean' || !Array.isArray(next.zones)
                 || typeof next.exact!=='boolean' || next.items.some(r=>!Array.isArray(r.affected) || typeof r.held!=='boolean')) throw new Error();
@@ -633,10 +898,16 @@
     window.addEventListener('online',check);
     window.addEventListener('pageshow',event=>{if(event.persisted) check();});
     sync.hidden=el('body').hidden=false;
+    range.value='10';includeRefs.checked=false;
     districts();
     areaOptions();
+    const preset=new URL(location.href).searchParams.get('near');
+    if(preset==='hospital' || preset==='shelter') kind.value=preset==='hospital'?'Hospital':'Shelter';
+    outside.checked=!!zones.length && (!!focused() || !!kind.value);
+    lat.value=lng.value='';
     render();
     el('basic').remove();
+    loadMap();
     timer=setInterval(check,5000);
     check();
 })();

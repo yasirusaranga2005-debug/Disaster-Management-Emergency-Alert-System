@@ -85,7 +85,7 @@
                 </div>
             </div>
         </div>
-        <p class="rt-foot">Sri Lanka time · Device readings and test points are labelled separately. It does not verify a vehicle’s position or change the incident status.</p>
+        <p class="rt-foot">Sri Lanka time · A shared position does not confirm vehicle movement or change the incident status.</p>
     </div>
 </div>
 <script defer src="{{ asset('dmeas-tracking.js') }}"></script>

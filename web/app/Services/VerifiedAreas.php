@@ -65,7 +65,7 @@ final class VerifiedAreas
 
     public static function forDisplay(Collection $rows): array
     {
-        $exact = app()->environment('local', 'testing') && config('incident_map.exact_demo') === true;
+        $exact = ExampleReview::tools() && config('incident_map.exact_demo') === true;
 
         return [
             'exact' => $exact,

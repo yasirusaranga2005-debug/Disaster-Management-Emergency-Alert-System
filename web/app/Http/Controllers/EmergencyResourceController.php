@@ -10,7 +10,7 @@ use App\Services\MataraDrill;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
+use App\Services\ResourceManager;
 use Illuminate\Validation\Rule;
 
 class EmergencyResourceController extends Controller
@@ -50,6 +50,11 @@ class EmergencyResourceController extends Controller
             }, $result['items'])];
         } else {
             $result['routeRevision'] = ResourceRoute::revision($result);
+            // Suppress a repeated nationwide response body on unchanged five-second checks.
+            $token = ($role === 'admin' ? 'yes' : 'no').'-'.$result['routeRevision'];
+            if ($request->header('X-DMEAS-Snapshot') === $token) {
+                return response()->noContent(204, self::HEADERS);
+            }
         }
         return response()->json($result + ['admin'=>$role === 'admin'],200,self::HEADERS);
     }
@@ -95,13 +100,22 @@ class EmergencyResourceController extends Controller
             $history = DB::table('resource_versions')->where('resource_key',$key)
                 ->orderByDesc('revision')->get(['revision','active','approved','name','route_name','reviewed_at']);
         }
-        return response()->view('finder.manage', [
-            'record'=>$record,'history'=>$history,'local'=>DirectoryPlaces::examples(),
-            'rows'=>ResourceDirectory::latest()->orderBy('r.name')->get(['r.*','d.name as district','d.active as enabled']),
-            'key'=>$record?->resource_key ?? 'R-'.strtoupper((string)Str::ulid()),
-            'districts'=>DB::table('districts')->orderBy('name')->get(['id','name','active']),
-            'types'=>ResourceDirectory::TYPES,
-        ],200,self::HEADERS);
+        return response()->view('finder.manager',
+            ResourceManager::screen($request, $record, $history), 200, self::HEADERS);
+    }
+
+    public function deactivate(Request $request)
+    {
+        $this->access($request,true);
+        $input = Validator::make($request->post(), [
+            'resource_key'=>['required','string','regex:/^[A-Z0-9-]{1,40}$/D'],
+            'revision'=>['required','integer','between:1,2147483646'],
+            'confirmed'=>['required','accepted'],
+        ])->validate();
+        ResourceManager::deactivate((int)$request->user()->getKey(),
+            $input['resource_key'], (int)$input['revision']);
+        return to_route('routing.resources.manage')
+            ->with('notice', 'Resource deactivated. Its version history is preserved.');
     }
 
     public function save(Request $request)

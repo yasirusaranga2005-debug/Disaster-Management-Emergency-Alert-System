@@ -55,7 +55,7 @@ final class ResourceRoute
         $rev = self::revision($snapshot);
         if ($data['revision'] !== $rev) return [409, ['reason'=>'changed']];
         $item = collect($snapshot['items'])->firstWhere('key', '===', $data['key']);
-        if (!$item || !in_array($item['kind'], ['Hospital','Shelter'], true)
+        if (!$item || !empty($item['referenceOnly']) || !in_array($item['kind'], ['Hospital','Shelter'], true)
             || ($demo && !MataraDrill::supports($item))) return [404, ['reason'=>'unsupported']];
         $start = $demo ? MataraDrill::STARTS[$data['gate']] : [(float)$data['lat'],(float)$data['lng']];
         $end = [$item['lat'], $item['lng']];

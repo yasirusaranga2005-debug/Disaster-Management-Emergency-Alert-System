@@ -385,6 +385,20 @@ class ResponseTrackingTest extends TestCase
         $this->assertDatabaseCount('assignment_tracking',0);
     }
 
+    public function test_cleanup_removes_simulated_positions_and_keeps_device_sharing(): void
+    {
+        $id = $this->start();
+        $this->share($id)->assertOk();
+        config(['dmeas_cleanup.training_tools'=>false]);
+        $this->feed($this->officer)->assertOk()->assertJsonPath('jobs.0.point',null);
+        $this->actingAs($this->responder)->get(self::TRACK)->assertOk()
+            ->assertDontSee('Use a demo point')->assertDontSee('test points')->assertDontSee('Send demo point');
+        $this->share($id,['version'=>1])->assertForbidden();
+        $this->share($id,['version'=>1,'source'=>'device','latitude'=>6.045123,
+            'longitude'=>80.221111,'accuracy'=>24.2])->assertOk();
+        $this->feed($this->officer)->assertJsonPath('jobs.0.point.source','device');
+    }
+
     public function test_local_examples_are_disabled_in_production(): void
     {
         $id=$this->start();

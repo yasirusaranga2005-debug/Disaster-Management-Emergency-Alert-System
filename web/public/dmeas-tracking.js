@@ -403,7 +403,7 @@
                     if(session!==run) return;
                     if(!ok || !auto) {halt();controls();return;}
                     run.next=setTimeout(()=>update(false),10000);
-                } catch {stopLocal('Device location unavailable. Check permission and signal, or use a local demo point.');}
+                } catch {stopLocal('Device location unavailable. Check location permission and signal, then try again.');}
             }
             update(true);
         }

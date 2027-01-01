@@ -1,0 +1,14 @@
+Resource Manager (Tests\Feature\ResourceManager)
+ [x] Directory omits samples even when searching and keeps all history
+ [x] Directory opens without import panel or editor
+ [x] Import separates matches and preserves the remaining galle choice
+ [x] Search district type and status intersect
+ [x] Pagination keeps filters and excludes samples from totals
+ [x] Bad filter values are rejected and search input is escaped
+ [x] Guests and other roles cannot review imports or deactivate
+ [x] Opening deactivation or cancelling does not change any rows
+ [x] Deactivation preserves history and a draft then edit can reactivate
+ [x] Outdated and repeated deactivation cannot overwrite a newer version
+ [x] Unknown keys and sample records cannot be deactivated from the directory
+ [x] Inactive entry still blocks duplicate import
+

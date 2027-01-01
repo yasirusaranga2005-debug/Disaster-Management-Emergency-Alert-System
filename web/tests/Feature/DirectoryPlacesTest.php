@@ -70,7 +70,7 @@ final class DirectoryPlacesTest extends TestCase
 
     public function test_admin_preview_is_read_only_and_has_sources(): void
     {
-        $page=$this->actingAs($this->admin)->get(self::PAGE.'/manage')->assertOk()
+        $page=$this->actingAs($this->admin)->get(self::PAGE.'/manage?panel=import')->assertOk()
             ->assertSee('Review public facilities')->assertSee('Publish selected')->assertDontSee('Load Matara demo');
         foreach (DirectoryPlaces::PLACES as $id=>$p) {
             $this->assertMatchesRegularExpression('/^R-[0-9A-HJKMNP-TV-Z]{26}$/D',$id);
@@ -130,7 +130,7 @@ final class DirectoryPlacesTest extends TestCase
     public function test_existing_karapitiya_alias_and_nearby_hospital_are_flagged_without_partial_writes(): void
     {
         $this->add('Karapitiya Hospital');
-        $this->actingAs($this->admin)->get(self::PAGE.'/manage')->assertSee('Possible match');
+        $this->actingAs($this->admin)->get(self::PAGE.'/manage?panel=import')->assertSee('Possible match');
         $this->submit()->assertUnprocessable();
         $this->assertDatabaseCount('resource_versions',1);
         $this->submit(array_slice($this->keys,0,5))->assertRedirect();
@@ -171,7 +171,8 @@ final class DirectoryPlacesTest extends TestCase
         $this->add('Demo Road Hospital C');
         config(['dmeas_directory.show_examples'=>false]);
         $this->actingAs($this->admin)->postJson(self::PAGE.'/demo')->assertNotFound();
-        $this->get(self::PAGE.'/manage')->assertSee('Hidden sample');
+        $this->get(self::PAGE.'/manage')->assertOk()->assertDontSee('Hidden sample')
+            ->assertDontSee('Demo Road Hospital C')->assertDontSee('Demo Shelter A');
         $this->submit()->assertRedirect();
         $this->actingAs($this->civilian)->getJson(self::PAGE.'/updates')->assertJsonCount(6,'items')
             ->assertDontSee('DEMO-MATARA')->assertDontSee('Demo Road');

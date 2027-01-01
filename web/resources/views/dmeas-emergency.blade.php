@@ -36,7 +36,7 @@
                 <span class="dv-urgent">@include('dmeas-symbol',['dvIcon'=>'ring']) Real emergency number</span>
                 <h2 id="dv-num-{{ $number }}">{{ $service }} · {{ $number }}</h2>
                 <p id="dv-help-{{ $number }}">{{ $description }}</p>
-                <p id="dv-rule-{{ $number }}">For emergencies in Sri Lanka only. During a drill, choose Cancel. This is a real phone number.</p>
+                <p id="dv-rule-{{ $number }}">Call only for a real emergency in Sri Lanka. Choose Cancel to return without calling.</p>
                 <div class="dv-dialog-actions">
                     <button type="button" data-dismiss autofocus>Cancel</button>
                     <a href="tel:{{ $number }}" aria-label="Call {{ $service }} on {{ $number }}">@include('dmeas-symbol',['dvIcon'=>'phone']) Call {{ $number }}</a>

@@ -51,7 +51,8 @@ final class AnalyticsController extends Controller
         ];
         $report = $this->analytics->build($filters,$asOf);
         $stamp = $asOf->format('d M Y, H:i:s');
-        return compact('viewer','role','filters','options','scope','stamp','report');
+        $today=$asOf->toDateString();
+        return compact('today','viewer','role','filters','options','scope','stamp','report');
     }
 
     public function index(Request $request)
@@ -63,7 +64,7 @@ final class AnalyticsController extends Controller
     {
         $data = $this->report($request);
         return response()->json([
-            'viewer'=>$data['viewer'],'role'=>$data['role'],'stamp'=>$data['stamp'],
+            'today'=>$data['today'],'viewer'=>$data['viewer'],'role'=>$data['role'],'stamp'=>$data['stamp'],
             'html'=>view('analytics.summary',$data)->render(),
         ],200,self::HEADERS);
     }
@@ -94,6 +95,21 @@ final class AnalyticsController extends Controller
         $rows[]=['Distinct teams',$r['teams']];
         $rows[]=['Unreleased assignments',$r['active']];
         $rows[]=['Total team minutes including active jobs',$r['occupied']];
+        $rows[]=[];
+        $rows[]=['Review and response','Reports'];
+        foreach (['waiting_day'=>'Pending for at least 24 hours','priority_open'=>'High or critical open incidents',
+            'with_team'=>'Open with a team assigned','released_only'=>'Open with only released assignments',
+            'never_assigned'=>'Open with no assignment history'] as $key=>$label) {
+            $rows[]=[$label,$r['work'][$key]];
+        }
+        $rows[]=['Open incident stage','Incidents'];
+        foreach ($r['stages'] as $stage=>$count) $rows[]=[$stage,$count];
+        $rows[]=['Measure','Percent','Denominator'];
+        foreach (['Verified share'=>[$r['totals']['verified'],$r['totals']['reports'],'All reports'],
+            'Closure rate'=>[$r['totals']['closed'],$r['totals']['verified'],'Verified incidents'],
+            'Active team coverage'=>[$r['work']['with_team'],$r['totals']['open'],'Open verified incidents']] as $measure=>[$n,$base,$description]) {
+            $rows[]=[$measure, $base ? round(100*$n/$base,1) : 'N/A', $description];
+        }
         $rows[]=['Scope','Latest outcomes for the selected report dates. Missing times excluded.'];
         $rows[]=['Local alert records','In-app deliveries, not views or unique people.'];
         $rows[]=['Severity','Confirmed where available, otherwise reported.'];

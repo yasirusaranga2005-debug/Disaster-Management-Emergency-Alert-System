@@ -96,6 +96,11 @@ final class IncidentAnalytics
         }
         $totals = self::EMPTY;
         $active = $occupied = 0;
+        // Count each report once, even when separate authorities assigned several teams.
+        $work = ['waiting_day'=>0, 'priority_open'=>0, 'with_team'=>0,
+            'released_only'=>0, 'never_assigned'=>0];
+        $stages = array_fill_keys(['Verified', 'Under Investigation', 'Emergency Response Dispatched',
+            'Area Evacuated', 'Situation Under Control'], 0);
         $times = array_fill_keys(['dispatch','ack','closure'],['seconds'=>0,'n'=>0]);
         $now = (float)$asOf->format('U.u');
         foreach ($this->incidents($this->rows($filters,$start,$end)) as $row) {
@@ -111,7 +116,19 @@ final class IncidentAnalytics
             self::tally($categories[$row->category],$row,$bucket);
             self::tally($levels[$row->level_name],$row,$bucket);
             self::tally($series[$period],$row,$bucket);
+            if ($bucket === 'pending' && $now - self::seconds($row->reported_at) >= 86400) {
+                $work['waiting_day']++;
+            }
             if ($bucket !== 'verified') continue;
+            if ($row->status !== 'Closed') {
+                $stage = $row->status ?? '';
+                if (!array_key_exists($stage, $stages)) $stage = 'Other';
+                $stages[$stage] = ($stages[$stage] ?? 0) + 1;
+                if (in_array($row->level_name, ['High', 'Critical'], true)) $work['priority_open']++;
+                if (!$row->jobs) $work['never_assigned']++;
+                elseif (in_array(null, array_column($row->jobs, 3), true)) $work['with_team']++;
+                else $work['released_only']++;
+            }
 
             $reported = self::seconds($row->reported_at);
             $first = $ack = null;
@@ -146,6 +163,7 @@ final class IncidentAnalytics
             return $groups;
         };
         return [
+            'work'=>$work, 'stages'=>$stages,
             'totals'=>$totals,'daily'=>$daily,'series'=>$series,
             'districts'=>$rank($districts),'categories'=>$rank($categories),'levels'=>$levels,
             'times'=>$times,'teams'=>count($teams),'active'=>$active,'occupied'=>round($occupied/60,1),

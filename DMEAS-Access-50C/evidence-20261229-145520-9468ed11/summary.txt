@@ -1,0 +1,9 @@
+DMEAS | Step 50C | Access control
+UTC 2026-12-29 14:55:45
+PHP 8.5.13 | Laravel 13.49.0 | PHPUnit 12.5.48
+Testing | SQLite in memory | synthetic data | simulated broadcasting
+Dashboard overview included
+Tests 34 | Assertions 863 | Failed, errored or skipped 0
+Access matrix 243 responses | Mismatches 0
+Result PASS
+Use alongside the PHPUnit exit result. A partial run is not a pass.

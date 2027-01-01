@@ -1,0 +1,56 @@
+{
+  "app/Http/Controllers/EmergencyResourceController.php": [
+    [
+      "        return response()->view('finder.manage', [\n            'record'=>$record,'history'=>$history,'local'=>DirectoryPlaces::examples(),\n            'rows'=>ResourceDirectory::latest()->orderBy('r.name')->get(['r.*','d.name as district','d.active as enabled']),\n            'key'=>$record?->resource_key ?? 'R-'.strtoupper((string)Str::ulid()),\n            'districts'=>DB::table('districts')->orderBy('name')->get(['id','name','active']),\n            'types'=>ResourceDirectory::TYPES,\n        ],200,self::HEADERS);\n    }",
+      "        return response()->view('finder.manager',\n            ResourceManager::screen($request, $record, $history), 200, self::HEADERS);\n    }\n\n    public function deactivate(Request $request)\n    {\n        $this->access($request,true);\n        $input = Validator::make($request->post(), [\n            'resource_key'=>['required','string','regex:/^[A-Z0-9-]{1,40}$/D'],\n            'revision'=>['required','integer','between:1,2147483646'],\n            'confirmed'=>['required','accepted'],\n        ])->validate();\n        ResourceManager::deactivate((int)$request->user()->getKey(),\n            $input['resource_key'], (int)$input['revision']);\n        return to_route('routing.resources.manage')\n            ->with('notice', 'Resource deactivated. Its version history is preserved.');\n    }"
+    ],
+    [
+      "use Illuminate\\Support\\Str;",
+      "use App\\Services\\ResourceManager;"
+    ]
+  ],
+  "routes/emergency-resources.php": [
+    [
+      "        Route::post('/places', 'places')->middleware('throttle:8,1,resource-places')->name('routing.resources.places');",
+      "        Route::post('/deactivate', 'deactivate')->middleware('throttle:30,1,resource-save')->name('routing.resources.deactivate');\n        Route::post('/places', 'places')->middleware('throttle:8,1,resource-places')->name('routing.resources.places');"
+    ]
+  ],
+  "app/Services/ResourceDirectory.php": [
+    [
+      "    public static function visible(): array",
+      "    public static function serviceLabel(object $row): ?string\n    {\n        if ($row->kind !== 'Response unit') return null;\n        if (preg_match('/\\bpolice\\b/iu', $row->name)) return 'Police';\n        if (preg_match('/\\bfire\\b/iu', $row->name)) return 'Fire & rescue';\n        return null;\n    }\n\n    public static function visible(): array"
+    ],
+    [
+      "                $service = null;\n                if ($r->kind === 'Response unit') {\n                    if (preg_match('/\\bpolice\\b/iu',$r->name)) $service = 'Police';\n                    elseif (preg_match('/\\bfire\\b/iu',$r->name)) $service = 'Fire & rescue';\n                }",
+      "                $service = self::serviceLabel($r);"
+    ]
+  ],
+  "tests/Feature/DirectoryPlacesTest.php": [
+    [
+      "        $page=$this->actingAs($this->admin)->get(self::PAGE.'/manage')->assertOk()",
+      "        $page=$this->actingAs($this->admin)->get(self::PAGE.'/manage?panel=import')->assertOk()"
+    ],
+    [
+      "        $this->actingAs($this->admin)->get(self::PAGE.'/manage')->assertSee('Possible match');",
+      "        $this->actingAs($this->admin)->get(self::PAGE.'/manage?panel=import')->assertSee('Possible match');"
+    ],
+    [
+      "        $this->get(self::PAGE.'/manage')->assertSee('Hidden sample');",
+      "        $this->get(self::PAGE.'/manage')->assertOk()->assertDontSee('Hidden sample')\n            ->assertDontSee('Demo Road Hospital C')->assertDontSee('Demo Shelter A');"
+    ]
+  ],
+  "tests/Feature/EmergencyResourceTest.php": [
+    [
+      "        $this->get(self::MANAGE)->assertOk()->assertSee('Load Matara demo');",
+      "        $this->get(self::MANAGE.'?panel=import')->assertOk()->assertSee('Load Matara demo');"
+    ],
+    [
+      "            $this->actingAs($this->admin)->get(self::MANAGE)->assertDontSee('Load Matara demo');",
+      "            $this->actingAs($this->admin)->get(self::MANAGE.'?panel=import')->assertDontSee('Load Matara demo');"
+    ],
+    [
+      "        $this->get(self::MANAGE)->assertSee('Hidden');",
+      "        $this->get(self::MANAGE)->assertOk()->assertDontSee('Demo Shelter A');\n        $this->get(self::MANAGE.'?edit='.$data['resource_key'])->assertOk()\n            ->assertSee('Version history (2)')->assertSee('v2 · Demo Shelter A · Inactive');"
+    ]
+  ]
+}

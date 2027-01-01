@@ -37,7 +37,7 @@ class LocalAlertController extends Controller
             'page' => ['sometimes', 'integer', 'min:1', 'max:100000'],
         ])->validate();
         $box = $data['box'] ?? 'all';
-        $feed = LocalAlerts::feed($user);
+        $feed = LocalAlerts::feed($user)->whereNotIn('i.reference', \App\Services\ExampleReview::hidden());
         $stats = (clone $feed)->selectRaw("COUNT(*) AS amount,
             SUM(CASE WHEN a.read_sequence < s.sequence_no THEN 1 ELSE 0 END) AS unread_count,
             SUM(CASE WHEN s.status = 'Closed' THEN 1 ELSE 0 END) AS closed_count")->first();

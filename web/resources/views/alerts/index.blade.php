@@ -61,7 +61,7 @@
                             </div>
                         </div>
                         <label class="la-consent"><input type="checkbox" name="consent" value="1" required>
-                            <span>I agree to store this point in DMEAS to match new alerts for one hour.</span>
+                            <span>I agree to store this point in DMEAS to match new alerts for one hour. @if(\App\Jobs\DisasterEmail::enabled()) Matching alerts may be emailed to my verified address. @endif</span>
                         </label>
                         <button type="submit">Save for 1 hour</button>
                     </form>
@@ -77,7 +77,7 @@
         <div class="la-feed">
             <div id="la-announce" role="status" class="la-sr"></div>
             <div id="la-list" tabindex="-1">@include('alerts.list')</div>
-            <p class="la-small">Device notifications are optional. Check this inbox for details. No SMS or email is sent.</p>
+            <p class="la-small">Device notifications are optional. Check this inbox for details. @if(\App\Jobs\DisasterEmail::enabled()) New matching alerts can also reach your verified email. @endif No SMS is sent.</p>
         </div>
     </div>
 </div>

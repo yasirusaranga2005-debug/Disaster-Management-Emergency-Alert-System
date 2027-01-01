@@ -47,6 +47,14 @@ final class ResourceDirectory
         return $points;
     }
 
+    public static function serviceLabel(object $row): ?string
+    {
+        if ($row->kind !== 'Response unit') return null;
+        if (preg_match('/\bpolice\b/iu', $row->name)) return 'Police';
+        if (preg_match('/\bfire\b/iu', $row->name)) return 'Fire & rescue';
+        return null;
+    }
+
     public static function visible(): array
     {
         return self::latest()->where('r.active',true)->where('d.active',true)
@@ -59,11 +67,7 @@ final class ResourceDirectory
                 $lat = (float)$r->latitude;
                 $lng = (float)$r->longitude;
                 $points = $r->approved && $r->route_name ? self::points($r->route_points,$lat,$lng) : null;
-                $service = null;
-                if ($r->kind === 'Response unit') {
-                    if (preg_match('/\bpolice\b/iu',$r->name)) $service = 'Police';
-                    elseif (preg_match('/\bfire\b/iu',$r->name)) $service = 'Fire & rescue';
-                }
+                $service = self::serviceLabel($r);
                 return [
                     ...($service ? ['service'=>$service] : []),
                     'key'=>$r->resource_key, 'name'=>$r->name, 'kind'=>$r->kind, 'district'=>$r->district,

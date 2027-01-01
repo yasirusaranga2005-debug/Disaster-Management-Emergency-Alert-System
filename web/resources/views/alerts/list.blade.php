@@ -33,6 +33,12 @@
                 <a href="{{ route('routing.map', ['focus' => $row->reference]) }}">View affected area →</a>
                 <a style="font-weight:600" href="{{ route('routing.resources', ['focus' => $row->reference]) }}">Find nearby resources →</a>
             </div>
+            <div class="la-row" style="justify-content:flex-start;gap:8px 12px;margin-top:8px;flex-wrap:wrap">
+                @foreach(['hospital'=>'Hospitals','shelter'=>'Shelters'] as $near=>$label)
+                    <a href="{{ route('routing.resources',['focus'=>$row->reference,'near'=>$near]) }}"
+                       style="display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid #acc5d3;border-radius:7px;background:#f6fafc;color:#185575;font-weight:600;text-decoration:none">{{ $label }} →</a>
+                @endforeach
+            </div>
         @endunless
         <div class="la-row la-tail">
             <details data-track="history-{{ $row->verification_id }}">

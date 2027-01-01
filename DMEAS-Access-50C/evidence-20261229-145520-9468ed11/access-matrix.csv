@@ -1,0 +1,244 @@
+Actor,Request,"Expected HTTP","Observed HTTP",Result
+civilian,"GET /dashboard/civilian",200,200,PASS
+civilian,"GET /dashboard/officer",403,403,PASS
+civilian,"GET /dashboard/responder",403,403,PASS
+civilian,"GET /dashboard/admin",403,403,PASS
+civilian,"GET /reports/create",200,200,PASS
+civilian,"GET /my-reports",200,200,PASS
+civilian,"GET /officer/reviews",403,403,PASS
+civilian,"GET /officer/history",403,403,PASS
+civilian,"GET /officer/inbox",403,403,PASS
+civilian,"GET /officer/routing",403,403,PASS
+civilian,"GET /officer/assignments",403,403,PASS
+civilian,"GET /responder/assignments",403,403,PASS
+civilian,"GET /admin/authorities",403,403,PASS
+civilian,"GET /admin/teams",403,403,PASS
+civilian,"GET /admin/catalogue",403,403,PASS
+civilian,"GET /admin/monitoring",403,403,PASS
+civilian,"GET /analytics",403,403,PASS
+civilian,"GET /emergency-resources/manage",403,403,PASS
+civilian,"GET /emergency-resources",200,200,PASS
+civilian,"GET /response-tracking",403,403,PASS
+civilian,"GET /messages",200,200,PASS
+civilian,"GET /alerts",200,200,PASS
+civilian,"GET /incident-map",200,200,PASS
+civilian,"GET /my-profile",200,200,PASS
+civilian,"GET /my-profile/security",200,200,PASS
+officer,"GET /dashboard/civilian",403,403,PASS
+officer,"GET /dashboard/officer",200,200,PASS
+officer,"GET /dashboard/responder",403,403,PASS
+officer,"GET /dashboard/admin",403,403,PASS
+officer,"GET /reports/create",200,200,PASS
+officer,"GET /my-reports",200,200,PASS
+officer,"GET /officer/reviews",200,200,PASS
+officer,"GET /officer/history",200,200,PASS
+officer,"GET /officer/inbox",200,200,PASS
+officer,"GET /officer/routing",200,200,PASS
+officer,"GET /officer/assignments",200,200,PASS
+officer,"GET /responder/assignments",403,403,PASS
+officer,"GET /admin/authorities",403,403,PASS
+officer,"GET /admin/teams",403,403,PASS
+officer,"GET /admin/catalogue",403,403,PASS
+officer,"GET /admin/monitoring",403,403,PASS
+officer,"GET /analytics",200,200,PASS
+officer,"GET /emergency-resources/manage",403,403,PASS
+officer,"GET /emergency-resources",200,200,PASS
+officer,"GET /response-tracking",200,200,PASS
+officer,"GET /messages",200,200,PASS
+officer,"GET /alerts",403,403,PASS
+officer,"GET /incident-map",200,200,PASS
+officer,"GET /my-profile",200,200,PASS
+officer,"GET /my-profile/security",200,200,PASS
+responder,"GET /dashboard/civilian",403,403,PASS
+responder,"GET /dashboard/officer",403,403,PASS
+responder,"GET /dashboard/responder",200,200,PASS
+responder,"GET /dashboard/admin",403,403,PASS
+responder,"GET /reports/create",403,403,PASS
+responder,"GET /my-reports",403,403,PASS
+responder,"GET /officer/reviews",403,403,PASS
+responder,"GET /officer/history",403,403,PASS
+responder,"GET /officer/inbox",403,403,PASS
+responder,"GET /officer/routing",403,403,PASS
+responder,"GET /officer/assignments",403,403,PASS
+responder,"GET /responder/assignments",200,200,PASS
+responder,"GET /admin/authorities",403,403,PASS
+responder,"GET /admin/teams",403,403,PASS
+responder,"GET /admin/catalogue",403,403,PASS
+responder,"GET /admin/monitoring",403,403,PASS
+responder,"GET /analytics",403,403,PASS
+responder,"GET /emergency-resources/manage",403,403,PASS
+responder,"GET /emergency-resources",200,200,PASS
+responder,"GET /response-tracking",200,200,PASS
+responder,"GET /messages",200,200,PASS
+responder,"GET /alerts",403,403,PASS
+responder,"GET /incident-map",200,200,PASS
+responder,"GET /my-profile",200,200,PASS
+responder,"GET /my-profile/security",200,200,PASS
+admin,"GET /dashboard/civilian",403,403,PASS
+admin,"GET /dashboard/officer",403,403,PASS
+admin,"GET /dashboard/responder",403,403,PASS
+admin,"GET /dashboard/admin",200,200,PASS
+admin,"GET /reports/create",403,403,PASS
+admin,"GET /my-reports",403,403,PASS
+admin,"GET /officer/reviews",403,403,PASS
+admin,"GET /officer/history",403,403,PASS
+admin,"GET /officer/inbox",403,403,PASS
+admin,"GET /officer/routing",403,403,PASS
+admin,"GET /officer/assignments",403,403,PASS
+admin,"GET /responder/assignments",403,403,PASS
+admin,"GET /admin/authorities",200,200,PASS
+admin,"GET /admin/teams",200,200,PASS
+admin,"GET /admin/catalogue",200,200,PASS
+admin,"GET /admin/monitoring",200,200,PASS
+admin,"GET /analytics",200,200,PASS
+admin,"GET /emergency-resources/manage",200,200,PASS
+admin,"GET /emergency-resources",200,200,PASS
+admin,"GET /response-tracking",403,403,PASS
+admin,"GET /messages",403,403,PASS
+admin,"GET /alerts",403,403,PASS
+admin,"GET /incident-map",200,200,PASS
+admin,"GET /my-profile",200,200,PASS
+admin,"GET /my-profile/security",200,200,PASS
+civilian,"GET /live/summary?overview=1",200,200,PASS
+civilian,"GET /incident-map/updates",200,200,PASS
+civilian,"GET /emergency-resources/updates?areas=1",200,200,PASS
+civilian,"GET /response-tracking/updates",403,403,PASS
+civilian,"GET /messages/updates?tab=news",200,200,PASS
+civilian,"GET /messages/updates?tab=chat",403,403,PASS
+civilian,"GET /messages/unread",200,200,PASS
+civilian,"GET /alerts/updates",200,200,PASS
+civilian,"GET /alerts/push",200,200,PASS
+civilian,"GET /admin/monitoring/updates",403,403,PASS
+civilian,"GET /analytics/updates",403,403,PASS
+civilian,"GET /analytics/export.csv",403,403,PASS
+officer,"GET /live/summary?overview=1",200,200,PASS
+officer,"GET /incident-map/updates",200,200,PASS
+officer,"GET /emergency-resources/updates?areas=1",200,200,PASS
+officer,"GET /response-tracking/updates",200,200,PASS
+officer,"GET /messages/updates?tab=news",200,200,PASS
+officer,"GET /messages/updates?tab=chat",200,200,PASS
+officer,"GET /messages/unread",200,200,PASS
+officer,"GET /alerts/updates",403,403,PASS
+officer,"GET /alerts/push",403,403,PASS
+officer,"GET /admin/monitoring/updates",403,403,PASS
+officer,"GET /analytics/updates",200,200,PASS
+officer,"GET /analytics/export.csv",200,200,PASS
+responder,"GET /live/summary?overview=1",200,200,PASS
+responder,"GET /incident-map/updates",200,200,PASS
+responder,"GET /emergency-resources/updates?areas=1",200,200,PASS
+responder,"GET /response-tracking/updates",200,200,PASS
+responder,"GET /messages/updates?tab=news",200,200,PASS
+responder,"GET /messages/updates?tab=chat",200,200,PASS
+responder,"GET /messages/unread",200,200,PASS
+responder,"GET /alerts/updates",403,403,PASS
+responder,"GET /alerts/push",403,403,PASS
+responder,"GET /admin/monitoring/updates",403,403,PASS
+responder,"GET /analytics/updates",403,403,PASS
+responder,"GET /analytics/export.csv",403,403,PASS
+admin,"GET /live/summary?overview=1",200,200,PASS
+admin,"GET /incident-map/updates",200,200,PASS
+admin,"GET /emergency-resources/updates?areas=1",200,200,PASS
+admin,"GET /response-tracking/updates",403,403,PASS
+admin,"GET /messages/updates?tab=news",403,403,PASS
+admin,"GET /messages/updates?tab=chat",403,403,PASS
+admin,"GET /messages/unread",403,403,PASS
+admin,"GET /alerts/updates",403,403,PASS
+admin,"GET /alerts/push",403,403,PASS
+admin,"GET /admin/monitoring/updates",200,200,PASS
+admin,"GET /analytics/updates",200,200,PASS
+admin,"GET /analytics/export.csv",200,200,PASS
+guest,"GET /dashboard/civilian",401,401,PASS
+guest,"GET /dashboard/officer",401,401,PASS
+guest,"GET /dashboard/responder",401,401,PASS
+guest,"GET /dashboard/admin",401,401,PASS
+guest,"GET /reports/create",401,401,PASS
+guest,"GET /my-reports",401,401,PASS
+guest,"GET /officer/reviews",401,401,PASS
+guest,"GET /officer/history",401,401,PASS
+guest,"GET /officer/inbox",401,401,PASS
+guest,"GET /officer/routing",401,401,PASS
+guest,"GET /officer/assignments",401,401,PASS
+guest,"GET /responder/assignments",401,401,PASS
+guest,"GET /admin/authorities",401,401,PASS
+guest,"GET /admin/teams",401,401,PASS
+guest,"GET /admin/catalogue",401,401,PASS
+guest,"GET /admin/monitoring",401,401,PASS
+guest,"GET /analytics",401,401,PASS
+guest,"GET /emergency-resources/manage",401,401,PASS
+guest,"GET /emergency-resources",401,401,PASS
+guest,"GET /response-tracking",401,401,PASS
+guest,"GET /messages",401,401,PASS
+guest,"GET /alerts",401,401,PASS
+guest,"GET /incident-map",401,401,PASS
+guest,"GET /my-profile",401,401,PASS
+guest,"GET /my-profile/security",401,401,PASS
+guest,"GET /live/summary?overview=1",401,401,PASS
+guest,"GET /incident-map/updates",401,401,PASS
+guest,"GET /emergency-resources/updates?areas=1",401,401,PASS
+guest,"GET /response-tracking/updates",401,401,PASS
+guest,"GET /messages/updates?tab=news",401,401,PASS
+guest,"GET /messages/updates?tab=chat",401,401,PASS
+guest,"GET /messages/unread",401,401,PASS
+guest,"GET /alerts/updates",401,401,PASS
+guest,"GET /alerts/push",401,401,PASS
+guest,"GET /admin/monitoring/updates",401,401,PASS
+guest,"GET /analytics/updates",401,401,PASS
+guest,"GET /analytics/export.csv",401,401,PASS
+"civilian unverified","GET /live/summary?overview=1",403,403,PASS
+"civilian unverified","GET /incident-map/updates",403,403,PASS
+"civilian unverified","GET /emergency-resources/updates?areas=1",403,403,PASS
+"civilian unverified","GET /messages/updates?tab=news",403,403,PASS
+"civilian unverified","GET /messages/unread",403,403,PASS
+"civilian unverified","GET /alerts/updates",403,403,PASS
+"civilian unverified","GET /alerts/push",403,403,PASS
+"officer unverified","GET /live/summary?overview=1",403,403,PASS
+"officer unverified","GET /incident-map/updates",403,403,PASS
+"officer unverified","GET /emergency-resources/updates?areas=1",403,403,PASS
+"officer unverified","GET /response-tracking/updates",403,403,PASS
+"officer unverified","GET /messages/updates?tab=news",403,403,PASS
+"officer unverified","GET /messages/updates?tab=chat",403,403,PASS
+"officer unverified","GET /messages/unread",403,403,PASS
+"officer unverified","GET /analytics/updates",403,403,PASS
+"officer unverified","GET /analytics/export.csv",403,403,PASS
+"responder unverified","GET /live/summary?overview=1",403,403,PASS
+"responder unverified","GET /incident-map/updates",403,403,PASS
+"responder unverified","GET /emergency-resources/updates?areas=1",403,403,PASS
+"responder unverified","GET /response-tracking/updates",403,403,PASS
+"responder unverified","GET /messages/updates?tab=news",403,403,PASS
+"responder unverified","GET /messages/updates?tab=chat",403,403,PASS
+"responder unverified","GET /messages/unread",403,403,PASS
+"admin unverified","GET /live/summary?overview=1",403,403,PASS
+"admin unverified","GET /incident-map/updates",403,403,PASS
+"admin unverified","GET /emergency-resources/updates?areas=1",403,403,PASS
+"admin unverified","GET /admin/monitoring/updates",403,403,PASS
+"admin unverified","GET /analytics/updates",403,403,PASS
+"admin unverified","GET /analytics/export.csv",403,403,PASS
+"civilian inactive","GET /live/summary?overview=1",403,403,PASS
+"civilian inactive","GET /incident-map/updates",403,403,PASS
+"civilian inactive","GET /emergency-resources/updates?areas=1",403,403,PASS
+"civilian inactive","GET /messages/updates?tab=news",403,403,PASS
+"civilian inactive","GET /messages/unread",403,403,PASS
+"civilian inactive","GET /alerts/updates",403,403,PASS
+"civilian inactive","GET /alerts/push",403,403,PASS
+"officer inactive","GET /live/summary?overview=1",403,403,PASS
+"officer inactive","GET /incident-map/updates",403,403,PASS
+"officer inactive","GET /emergency-resources/updates?areas=1",403,403,PASS
+"officer inactive","GET /response-tracking/updates",403,403,PASS
+"officer inactive","GET /messages/updates?tab=news",403,403,PASS
+"officer inactive","GET /messages/updates?tab=chat",403,403,PASS
+"officer inactive","GET /messages/unread",403,403,PASS
+"officer inactive","GET /analytics/updates",403,403,PASS
+"officer inactive","GET /analytics/export.csv",403,403,PASS
+"responder inactive","GET /live/summary?overview=1",403,403,PASS
+"responder inactive","GET /incident-map/updates",403,403,PASS
+"responder inactive","GET /emergency-resources/updates?areas=1",403,403,PASS
+"responder inactive","GET /response-tracking/updates",403,403,PASS
+"responder inactive","GET /messages/updates?tab=news",403,403,PASS
+"responder inactive","GET /messages/updates?tab=chat",403,403,PASS
+"responder inactive","GET /messages/unread",403,403,PASS
+"admin inactive","GET /live/summary?overview=1",403,403,PASS
+"admin inactive","GET /incident-map/updates",403,403,PASS
+"admin inactive","GET /emergency-resources/updates?areas=1",403,403,PASS
+"admin inactive","GET /admin/monitoring/updates",403,403,PASS
+"admin inactive","GET /analytics/updates",403,403,PASS
+"admin inactive","GET /analytics/export.csv",403,403,PASS

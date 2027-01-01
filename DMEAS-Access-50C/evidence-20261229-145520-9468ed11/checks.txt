@@ -1,0 +1,36 @@
+Coursework Access (Tests\Feature\CourseworkAccess)
+ [x] Role dashboard and page permissions with data set "civilian"
+ [x] Role dashboard and page permissions with data set "officer"
+ [x] Role dashboard and page permissions with data set "responder"
+ [x] Role dashboard and page permissions with data set "admin"
+ [x] Live feeds and csv obey role rules and are not cached with data set "civilian"
+ [x] Live feeds and csv obey role rules and are not cached with data set "officer"
+ [x] Live feeds and csv obey role rules and are not cached with data set "responder"
+ [x] Live feeds and csv obey role rules and are not cached with data set "admin"
+ [x] Guests cannot load pages or feeds
+ [x] Unverified users keep verification but lose protected feeds with data set "civilian"
+ [x] Unverified users keep verification but lose protected feeds with data set "officer"
+ [x] Unverified users keep verification but lose protected feeds with data set "responder"
+ [x] Unverified users keep verification but lose protected feeds with data set "admin"
+ [x] Inactive accounts cannot receive their previous feeds with data set "civilian"
+ [x] Inactive accounts cannot receive their previous feeds with data set "officer"
+ [x] Inactive accounts cannot receive their previous feeds with data set "responder"
+ [x] Inactive accounts cannot receive their previous feeds with data set "admin"
+ [x] A denied catalogue change leaves no row or history then one admin save succeeds
+ [x] Only the reporter reads own history and notes are private
+ [x] Officer cannot review own report and denials do not trigger delivery
+ [x] New location does not grant earlier alert news or read permission
+ [x] Assignment release clears private reads and civilian display but preserves history
+ [x] Unassigned staff and incorrect roles cannot operate another team
+ [x] Profile edits are personal audited and reject a stale form
+ [x] Admin staff disable takes effect on the next summary and review request
+ [x] Live summary and channel access follow the current role and session
+ [x] Logout blocks further reads on the same session
+ [x] Analytics export excludes report details and contact data
+ [x] Removed team member loses chat tracking and assignment count
+ [x] Internal rejection notes stay off the map timeline and admin audit feed
+ [x] Only verified admin can publish import or deactivate resources
+ [x] Nearby links do not expose saved positions or exact incident coordinates
+ [x] Road lookup needs separate consent and does not echo private points
+ [x] Chart page and live chart data exclude private report details
+

@@ -30,7 +30,7 @@ final class ResponseTrackingController extends Controller
         $role = $this->role($request);
         return response()->view('teams.tracking',[
             'role'=>$role, 'viewer'=>$request->user()->getKey(),
-            'labels'=>ResponseTracking::LABELS,'demo'=>app()->environment('local','testing'),
+            'labels'=>ResponseTracking::LABELS,'demo'=>\App\Services\ExampleReview::tools(),
         ],200,self::HEADERS);
     }
 
